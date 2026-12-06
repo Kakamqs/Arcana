@@ -1,0 +1,122 @@
+[
+  {
+    "cardIds": ["tarot-00", "tarot-01"],
+    "title": "O Louco + O Mago",
+    "meaning": "Impulso criativo unido à capacidade prática de execução: uma ideia ousada encontra ferramentas reais para sair do papel."
+  },
+  {
+    "cardIds": ["tarot-00", "tarot-17"],
+    "title": "O Louco + A Estrela",
+    "meaning": "Confiança renovada no caminho. Excelente presságio para recomeços leves guiados por esperança autêntica."
+  },
+  {
+    "cardIds": ["tarot-01", "tarot-02"],
+    "title": "O Mago + A Sacerdotisa",
+    "meaning": "Equilíbrio raro entre ação e silêncio: saiba exatamente quando falar e quando observar antes de mover as peças."
+  },
+  {
+    "cardIds": ["tarot-01", "tarot-07"],
+    "title": "O Mago + O Carro",
+    "meaning": "Velocidade e competência alinhadas. Momento favorável para assumir liderança e acelerar um projeto."
+  },
+  {
+    "cardIds": ["tarot-02", "tarot-09"],
+    "title": "A Sacerdotisa + O Eremita",
+    "meaning": "Duplo chamado ao recolhimento lúcido. A resposta madura virá da escuta silenciosa, não da pressa externa."
+  },
+  {
+    "cardIds": ["tarot-02", "tarot-18"],
+    "title": "A Sacerdotisa + A Lua",
+    "meaning": "Sensibilidade intuitiva amplificada e sinais sutis nos sonhos. Evite decisões precipitadas até a neblina baixar."
+  },
+  {
+    "cardIds": ["tarot-03", "tarot-04"],
+    "title": "A Imperatriz + O Imperador",
+    "meaning": "União fértil entre criatividade e estrutura. Ideias ganham forma duradoura e relações encontram base segura."
+  },
+  {
+    "cardIds": ["tarot-03", "tarot-19"],
+    "title": "A Imperatriz + O Sol",
+    "meaning": "Vitalidade, florescimento e alegria compartilhada. Período luminoso para criar, cuidar e celebrar colheitas."
+  },
+  {
+    "cardIds": ["tarot-04", "tarot-11"],
+    "title": "O Imperador + A Justiça",
+    "meaning": "Decisões firmes guiadas por ética e objetividade. Favorece contratos, acordos claros e organização."
+  },
+  {
+    "cardIds": ["tarot-05", "tarot-06"],
+    "title": "O Hierofante + Os Enamorados",
+    "meaning": "Compromisso alinhado aos seus valores mais profundos. Pede coerência entre afeto e ética."
+  },
+  {
+    "cardIds": ["tarot-06", "tarot-14"],
+    "title": "Os Enamorados + A Temperança",
+    "meaning": "Diálogo paciente e cura de desencontros. A escolha certa traz serenidade em vez de ansiedade."
+  },
+  {
+    "cardIds": ["tarot-07", "tarot-08"],
+    "title": "O Carro + A Força",
+    "meaning": "Avanço sustentado por autocontrole. Você vence obstáculos mantendo a calma e a firmeza."
+  },
+  {
+    "cardIds": ["tarot-08", "tarot-14"],
+    "title": "A Força + A Temperança",
+    "meaning": "Resiliência gentil e recuperação gradual de energia. Não force o ritmo: a constância vence."
+  },
+  {
+    "cardIds": ["tarot-09", "tarot-17"],
+    "title": "O Eremita + A Estrela",
+    "meaning": "Sabedoria adquirida na solidão que se transforma em farol de esperança e clareza para o futuro."
+  },
+  {
+    "cardIds": ["tarot-10", "tarot-13"],
+    "title": "A Roda da Fortuna + A Morte",
+    "meaning": "Virada de página definitiva. Um ciclo se encerra para abrir espaço a uma fase completamente nova."
+  },
+  {
+    "cardIds": ["tarot-10", "tarot-21"],
+    "title": "A Roda da Fortuna + O Mundo",
+    "meaning": "Oportunidade de fechamento triunfal e expansão de horizontes após um período de movimento."
+  },
+  {
+    "cardIds": ["tarot-11", "tarot-20"],
+    "title": "A Justiça + O Julgamento",
+    "meaning": "Prestação de contas consigo mesmo(a) que traz alívio, perdão e clareza sobre o próximo chamado."
+  },
+  {
+    "cardIds": ["tarot-12", "tarot-14"],
+    "title": "O Enforcado + A Temperança",
+    "meaning": "Pausa necessária para maturação. Aceitar o tempo das coisas evita desgastes inúteis."
+  },
+  {
+    "cardIds": ["tarot-13", "tarot-17"],
+    "title": "A Morte + A Estrela",
+    "meaning": "Renascimento sereno após um encerramento importante. O alívio e a inspiração já despontam."
+  },
+  {
+    "cardIds": ["tarot-13", "tarot-19"],
+    "title": "A Morte + O Sol",
+    "meaning": "Fim de uma etapa nublada dando lugar a vitalidade e clareza renovadas."
+  },
+  {
+    "cardIds": ["tarot-15", "tarot-16"],
+    "title": "O Diabo + A Torre",
+    "meaning": "Ruptura libertadora de um apego ou padrão limitante. O choque inicial abre portas para autonomia."
+  },
+  {
+    "cardIds": ["tarot-16", "tarot-17"],
+    "title": "A Torre + A Estrela",
+    "meaning": "Depois da verdade abrupta que derrubou ilusões, vem a reconstrução guiada por lucidez e paz."
+  },
+  {
+    "cardIds": ["tarot-18", "tarot-19"],
+    "title": "A Lua + O Sol",
+    "meaning": "Dúvidas e temores noturnos são iluminados pela verdade clara do dia. Confie no esclarecimento."
+  },
+  {
+    "cardIds": ["tarot-19", "tarot-21"],
+    "title": "O Sol + O Mundo",
+    "meaning": "Plenitude, reconhecimento e conclusão luminosa de um ciclo importante."
+  }
+]

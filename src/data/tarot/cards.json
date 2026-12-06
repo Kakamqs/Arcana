@@ -1,0 +1,1952 @@
+[
+  {
+    "id": "tarot-00",
+    "deckId": "tarot-classico",
+    "number": 0,
+    "numeral": "0",
+    "name": "O Louco",
+    "arcana": "major",
+    "element": "Ar",
+    "archetype": "O Viajante Sem Mapa",
+    "keywordsUpright": [
+      "Início",
+      "Espontaneidade",
+      "Confiança",
+      "Liberdade"
+    ],
+    "keywordsReversed": [
+      "Imprudência",
+      "Hesitação",
+      "Dispersão",
+      "Medo do novo"
+    ],
+    "summary": "O salto de fé antes da certeza. Convida a olhar a vida com curiosidade de principiante, sem o peso excessivo de antigas garantias.",
+    "symbolKey": "fool",
+    "imageUrl": "/cards/tarot/tarot-00.jpg"
+  },
+  {
+    "id": "tarot-01",
+    "deckId": "tarot-classico",
+    "number": 1,
+    "numeral": "I",
+    "name": "O Mago",
+    "arcana": "major",
+    "element": "Ar",
+    "archetype": "O Artífice Consciente",
+    "keywordsUpright": [
+      "Iniciativa",
+      "Habilidade",
+      "Foco",
+      "Manifestação"
+    ],
+    "keywordsReversed": [
+      "Manipulação",
+      "Autossabotagem",
+      "Talento disperso",
+      "Ilusão"
+    ],
+    "summary": "Todos os elementos já estão sobre a mesa. É o poder da vontade direcionada que transforma intenção abstrata em gesto concreto.",
+    "symbolKey": "magician",
+    "imageUrl": "/cards/tarot/tarot-01.jpg"
+  },
+  {
+    "id": "tarot-02",
+    "deckId": "tarot-classico",
+    "number": 2,
+    "numeral": "II",
+    "name": "A Sacerdotisa",
+    "arcana": "major",
+    "element": "Água",
+    "archetype": "A Guardiã do Silêncio",
+    "keywordsUpright": [
+      "Intuição",
+      "Mistério",
+      "Sabedoria interior",
+      "Pausa"
+    ],
+    "keywordsReversed": [
+      "Segredos",
+      "Desconexão intuitiva",
+      "Superficialidade",
+      "Ruído"
+    ],
+    "summary": "Nem tudo se resolve pela pressa ou pela lógica visível. A Sacerdotisa pede escuta atenta aos sinais sutis antes de agir.",
+    "symbolKey": "priestess",
+    "imageUrl": "/cards/tarot/tarot-02.jpg"
+  },
+  {
+    "id": "tarot-03",
+    "deckId": "tarot-classico",
+    "number": 3,
+    "numeral": "III",
+    "name": "A Imperatriz",
+    "arcana": "major",
+    "element": "Terra",
+    "archetype": "A Matriz Fértil",
+    "keywordsUpright": [
+      "Abundância",
+      "Criatividade",
+      "Cuidado",
+      "Vitalidade"
+    ],
+    "keywordsReversed": [
+      "Estagnação criativa",
+      "Excesso de zelo",
+      "Dependência",
+      "Esgotamento"
+    ],
+    "summary": "O florescimento natural do que é nutrido com presença. Representa prazer saudável, criação material e acolhimento.",
+    "symbolKey": "empress",
+    "imageUrl": "/cards/tarot/tarot-03.jpg"
+  },
+  {
+    "id": "tarot-04",
+    "deckId": "tarot-classico",
+    "number": 4,
+    "numeral": "IV",
+    "name": "O Imperador",
+    "arcana": "major",
+    "element": "Fogo",
+    "archetype": "O Construtor da Ordem",
+    "keywordsUpright": [
+      "Estrutura",
+      "Autoridade",
+      "Estabilidade",
+      "Proteção"
+    ],
+    "keywordsReversed": [
+      "Rigidez",
+      "Controle excessivo",
+      "Teimosia",
+      "Falta de limites"
+    ],
+    "summary": "A força que organiza o caos em território seguro. Pede clareza de limites, disciplina e responsabilidade pelas próprias escolhas.",
+    "symbolKey": "emperor",
+    "imageUrl": "/cards/tarot/tarot-04.jpg"
+  },
+  {
+    "id": "tarot-05",
+    "deckId": "tarot-classico",
+    "number": 5,
+    "numeral": "V",
+    "name": "O Hierofante",
+    "arcana": "major",
+    "element": "Terra",
+    "archetype": "O Transmissor de Tradição",
+    "keywordsUpright": [
+      "Ensino",
+      "Ética",
+      "Pertencimento",
+      "Conselho"
+    ],
+    "keywordsReversed": [
+      "Dogmatismo",
+      "Quebra de padrão",
+      "Inconformismo",
+      "Conselho vazio"
+    ],
+    "summary": "O valor do conhecimento testado pelo tempo e dos acordos éticos. Sugere aprender com quem já percorreu o caminho ou rever crenças herdadas.",
+    "symbolKey": "hierophant",
+    "imageUrl": "/cards/tarot/tarot-05.jpg"
+  },
+  {
+    "id": "tarot-06",
+    "deckId": "tarot-classico",
+    "number": 6,
+    "numeral": "VI",
+    "name": "Os Enamorados",
+    "arcana": "major",
+    "element": "Ar",
+    "archetype": "A Escolha pelo Coração",
+    "keywordsUpright": [
+      "Escolha",
+      "Alinhamento",
+      "Vínculo",
+      "Sinceridade"
+    ],
+    "keywordsReversed": [
+      "Indecisão",
+      "Conflito de valores",
+      "Desarmonia",
+      "Promessa frágil"
+    ],
+    "summary": "Mais do que romance, fala de coerência entre o que você sente e o que decide sustentar. Toda escolha verdadeira exige renunciar ao que divide.",
+    "symbolKey": "lovers",
+    "imageUrl": "/cards/tarot/tarot-06.jpg"
+  },
+  {
+    "id": "tarot-07",
+    "deckId": "tarot-classico",
+    "number": 7,
+    "numeral": "VII",
+    "name": "O Carro",
+    "arcana": "major",
+    "element": "Água",
+    "archetype": "O Condutor das Rédeas",
+    "keywordsUpright": [
+      "Avanço",
+      "Determinação",
+      "Direção",
+      "Conquista"
+    ],
+    "keywordsReversed": [
+      "Falta de rumo",
+      "Agressividade",
+      "Atraso",
+      "Forças opostas"
+    ],
+    "summary": "Movimento firme que integra impulsos contrários sob um único propósito. É hora de assumir o volante e manter o curso.",
+    "symbolKey": "chariot",
+    "imageUrl": "/cards/tarot/tarot-07.jpg"
+  },
+  {
+    "id": "tarot-08",
+    "deckId": "tarot-classico",
+    "number": 8,
+    "numeral": "VIII",
+    "name": "A Força",
+    "arcana": "major",
+    "element": "Fogo",
+    "archetype": "A Coragem Serena",
+    "keywordsUpright": [
+      "Mansidão firme",
+      "Resiliência",
+      "Autodomínio",
+      "Compaixão"
+    ],
+    "keywordsReversed": [
+      "Insegurança",
+      "Impaciência",
+      "Exaustão emocional",
+      "Reatividade"
+    ],
+    "summary": "A potência que não precisa gritar para vencer. Domar os próprios impulsos com ternura e firmeza gera uma coragem inabalável.",
+    "symbolKey": "strength",
+    "imageUrl": "/cards/tarot/tarot-08.jpg"
+  },
+  {
+    "id": "tarot-09",
+    "deckId": "tarot-classico",
+    "number": 9,
+    "numeral": "IX",
+    "name": "O Eremita",
+    "arcana": "major",
+    "element": "Terra",
+    "archetype": "A Lanterna Interior",
+    "keywordsUpright": [
+      "Recolhimento",
+      "Lucidez",
+      "Busca interior",
+      "Prudência"
+    ],
+    "keywordsReversed": [
+      "Isolamento",
+      "Solidão amarga",
+      "Recusa de ajuda",
+      "Fuga"
+    ],
+    "summary": "Afastar-se do barulho externo para ouvir a própria verdade. A lanterna ilumina apenas o próximo passo, e isso já é suficiente.",
+    "symbolKey": "hermit",
+    "imageUrl": "/cards/tarot/tarot-09.jpg"
+  },
+  {
+    "id": "tarot-10",
+    "deckId": "tarot-classico",
+    "number": 10,
+    "numeral": "X",
+    "name": "A Roda da Fortuna",
+    "arcana": "major",
+    "element": "Fogo",
+    "archetype": "O Giro do Ciclo",
+    "keywordsUpright": [
+      "Mudança",
+      "Sincronicidade",
+      "Ciclo",
+      "Oportunidade"
+    ],
+    "keywordsReversed": [
+      "Resistência à mudança",
+      "Imprevisto",
+      "Repetição",
+      "Instabilidade"
+    ],
+    "summary": "Nada permanece estático para sempre. A Roda lembra que tanto os desafios quanto os auges são passageiros; o centro estável é sua postura.",
+    "symbolKey": "wheel",
+    "imageUrl": "/cards/tarot/tarot-10.jpg"
+  },
+  {
+    "id": "tarot-11",
+    "deckId": "tarot-classico",
+    "number": 11,
+    "numeral": "XI",
+    "name": "A Justiça",
+    "arcana": "major",
+    "element": "Ar",
+    "archetype": "A Balança Lúcida",
+    "keywordsUpright": [
+      "Equilíbrio",
+      "Verdade",
+      "Responsabilidade",
+      "Clareza"
+    ],
+    "keywordsReversed": [
+      "Parcialidade",
+      "Fuga de consequências",
+      "Desequilíbrio",
+      "Autocrítica severa"
+    ],
+    "summary": "Colheita exata das próprias ações e acordos. Exige olhar os fatos sem autoengano e decidir com integridade.",
+    "symbolKey": "justice",
+    "imageUrl": "/cards/tarot/tarot-11.jpg"
+  },
+  {
+    "id": "tarot-12",
+    "deckId": "tarot-classico",
+    "number": 12,
+    "numeral": "XII",
+    "name": "O Enforcado",
+    "arcana": "major",
+    "element": "Água",
+    "archetype": "O Olhar Invertido",
+    "keywordsUpright": [
+      "Nova perspectiva",
+      "Pausa voluntária",
+      "Entrega",
+      "Reavaliação"
+    ],
+    "keywordsReversed": [
+      "Estagnação",
+      "Sacrifício inútil",
+      "Vitimismo",
+      "Teimosia"
+    ],
+    "summary": "Quando forçar a saída não funciona, mudar o ângulo de visão revela o que estava invisível. Nem toda pausa é perda de tempo.",
+    "symbolKey": "hanged",
+    "imageUrl": "/cards/tarot/tarot-12.jpg"
+  },
+  {
+    "id": "tarot-13",
+    "deckId": "tarot-classico",
+    "number": 13,
+    "numeral": "XIII",
+    "name": "A Morte",
+    "arcana": "major",
+    "element": "Água",
+    "archetype": "A Grande Transmutação",
+    "keywordsUpright": [
+      "Encerramento",
+      "Renovação",
+      "Desapego",
+      "Transformação"
+    ],
+    "keywordsReversed": [
+      "Apego ao passado",
+      "Medo de encerrar",
+      "Transição lenta",
+      "Inércia"
+    ],
+    "summary": "Um ciclo cumpriu seu propósito e pede despedida honesta. Deixar ir o que já secou abre espaço fértil para o que precisa nascer.",
+    "symbolKey": "death",
+    "imageUrl": "/cards/tarot/tarot-13.jpg"
+  },
+  {
+    "id": "tarot-14",
+    "deckId": "tarot-classico",
+    "number": 14,
+    "numeral": "XIV",
+    "name": "A Temperança",
+    "arcana": "major",
+    "element": "Fogo",
+    "archetype": "A Alquimia Serena",
+    "keywordsUpright": [
+      "Moderação",
+      "Cura",
+      "Integração",
+      "Paciência"
+    ],
+    "keywordsReversed": [
+      "Excesso",
+      "Pressa",
+      "Desarmonia",
+      "Impaciência"
+    ],
+    "summary": "A arte de dosar opostos sem pressa até encontrar o ponto de harmonia. Indica cura gradual e ritmo sustentável.",
+    "symbolKey": "temperance",
+    "imageUrl": "/cards/tarot/tarot-14.jpg"
+  },
+  {
+    "id": "tarot-15",
+    "deckId": "tarot-classico",
+    "number": 15,
+    "numeral": "XV",
+    "name": "O Diabo",
+    "arcana": "major",
+    "element": "Terra",
+    "archetype": "A Sombra e o Desejo",
+    "keywordsUpright": [
+      "Desejo intenso",
+      "Apego",
+      "Ambição",
+      "Consciência da sombra"
+    ],
+    "keywordsReversed": [
+      "Libertação",
+      "Despertar",
+      "Quebra de correntes",
+      "Recuperação de poder"
+    ],
+    "summary": "Mostra onde entregamos nossa liberdade por medo, vício ou ilusão de controle. Olhar a corrente de frente é o primeiro passo para soltá-la.",
+    "symbolKey": "devil",
+    "imageUrl": "/cards/tarot/tarot-15.jpg"
+  },
+  {
+    "id": "tarot-16",
+    "deckId": "tarot-classico",
+    "number": 16,
+    "numeral": "XVI",
+    "name": "A Torre",
+    "arcana": "major",
+    "element": "Fogo",
+    "archetype": "O Raio da Verdade",
+    "keywordsUpright": [
+      "Ruptura",
+      "Revelação súbita",
+      "Desconstrução",
+      "Verdade nua"
+    ],
+    "keywordsReversed": [
+      "Adiamento do inevitável",
+      "Abalo interno",
+      "Medo de mudança",
+      "Reconstrução"
+    ],
+    "summary": "Estruturas erguidas sobre ilusões não resistem ao choque da realidade. O abalo liberta o que estava preso em muros estreitos.",
+    "symbolKey": "tower",
+    "imageUrl": "/cards/tarot/tarot-16.jpg"
+  },
+  {
+    "id": "tarot-17",
+    "deckId": "tarot-classico",
+    "number": 17,
+    "numeral": "XVII",
+    "name": "A Estrela",
+    "arcana": "major",
+    "element": "Ar",
+    "archetype": "A Luz Pós-Tempestade",
+    "keywordsUpright": [
+      "Esperança",
+      "Inspiração",
+      "Serenidade",
+      "Confiança"
+    ],
+    "keywordsReversed": [
+      "Desânimo",
+      "Perda de fé",
+      "Cansaço",
+      "Desilusão passageira"
+    ],
+    "summary": "Depois da tempestade, o céu se abre com clareza tranquila. Convida a renovar a esperança e seguir a própria estrela-guia.",
+    "symbolKey": "star",
+    "imageUrl": "/cards/tarot/tarot-17.jpg"
+  },
+  {
+    "id": "tarot-18",
+    "deckId": "tarot-classico",
+    "number": 18,
+    "numeral": "XVIII",
+    "name": "A Lua",
+    "arcana": "major",
+    "element": "Água",
+    "archetype": "O Espelho Noturno",
+    "keywordsUpright": [
+      "Inconsciente",
+      "Sonhos",
+      "Sensibilidade",
+      "Neblina"
+    ],
+    "keywordsReversed": [
+      "Clareza emergente",
+      "Dissipação de medos",
+      "Verdade revelada",
+      "Alívio"
+    ],
+    "summary": "Na penumbra lunar, nem toda sombra é ameaça, mas também nem toda promessa é sólida. Caminhe com atenção aos instintos sem alimentar fantasias.",
+    "symbolKey": "moon",
+    "imageUrl": "/cards/tarot/tarot-18.jpg"
+  },
+  {
+    "id": "tarot-19",
+    "deckId": "tarot-classico",
+    "number": 19,
+    "numeral": "XIX",
+    "name": "O Sol",
+    "arcana": "major",
+    "element": "Fogo",
+    "archetype": "A Vitalidade Clara",
+    "keywordsUpright": [
+      "Alegria",
+      "Clareza",
+      "Vitalidade",
+      "Realização"
+    ],
+    "keywordsReversed": [
+      "Brilho contido",
+      "Vaidade",
+      "Cansaço momentâneo",
+      "Exagero"
+    ],
+    "summary": "Luz direta que dissolve dúvidas e aquece projetos e afetos. Celebra autenticidade, entusiasmo e resultados visíveis.",
+    "symbolKey": "sun",
+    "imageUrl": "/cards/tarot/tarot-19.jpg"
+  },
+  {
+    "id": "tarot-20",
+    "deckId": "tarot-classico",
+    "number": 20,
+    "numeral": "XX",
+    "name": "O Julgamento",
+    "arcana": "major",
+    "element": "Fogo",
+    "archetype": "O Chamado Interior",
+    "keywordsUpright": [
+      "Despertar",
+      "Reconciliação",
+      "Chamado",
+      "Renascimento"
+    ],
+    "keywordsReversed": [
+      "Autojulgamento",
+      "Dúvida",
+      "Adiamento",
+      "Remorso"
+    ],
+    "summary": "Um convite claro para responder ao que faz sentido em uma nova etapa, perdoando erros antigos e assumindo a própria voz.",
+    "symbolKey": "judgement",
+    "imageUrl": "/cards/tarot/tarot-20.jpg"
+  },
+  {
+    "id": "tarot-21",
+    "deckId": "tarot-classico",
+    "number": 21,
+    "numeral": "XXI",
+    "name": "O Mundo",
+    "arcana": "major",
+    "element": "Terra",
+    "archetype": "A Coroa da Integração",
+    "keywordsUpright": [
+      "Conclusão",
+      "Plenitude",
+      "Integração",
+      "Expansão"
+    ],
+    "keywordsReversed": [
+      "Ciclo inconcluso",
+      "Último ajuste",
+      "Medo de fechar etapa",
+      "Quase lá"
+    ],
+    "summary": "A síntese harmônica de toda a travessia. Celebra o fechamento bem-sucedido de um ciclo e a prontidão para horizontes maiores.",
+    "symbolKey": "world",
+    "imageUrl": "/cards/tarot/tarot-21.jpg"
+  },
+  {
+    "id": "tarot-wands-01",
+    "deckId": "tarot-classico",
+    "number": 22,
+    "numeral": "Ás",
+    "name": "Ás de Paus",
+    "arcana": "minor",
+    "suit": "paus",
+    "element": "Fogo",
+    "archetype": "O Impulso Criativo",
+    "keywordsUpright": [
+      "Iniciativa",
+      "Paixão",
+      "Inspiração",
+      "Começo"
+    ],
+    "keywordsReversed": [
+      "Atraso",
+      "Falta de faísca",
+      "Impulsividade"
+    ],
+    "summary": "Uma centelha de entusiasmo e coragem inaugura um novo projeto ou desejo.",
+    "symbolKey": "wands",
+    "imageUrl": "/cards/tarot/tarot-wands-01.jpg"
+  },
+  {
+    "id": "tarot-wands-02",
+    "deckId": "tarot-classico",
+    "number": 23,
+    "numeral": "2",
+    "name": "Dois de Paus",
+    "arcana": "minor",
+    "suit": "paus",
+    "element": "Fogo",
+    "archetype": "O Horizonte Planejado",
+    "keywordsUpright": [
+      "Visão",
+      "Planejamento",
+      "Decisão",
+      "Expansão"
+    ],
+    "keywordsReversed": [
+      "Medo de arriscar",
+      "Falta de plano",
+      "Indecisão"
+    ],
+    "summary": "Você segura o mundo nas mãos e avalia o próximo território a conquistar.",
+    "symbolKey": "wands",
+    "imageUrl": "/cards/tarot/tarot-wands-02.jpg"
+  },
+  {
+    "id": "tarot-wands-03",
+    "deckId": "tarot-classico",
+    "number": 24,
+    "numeral": "3",
+    "name": "Três de Paus",
+    "arcana": "minor",
+    "suit": "paus",
+    "element": "Fogo",
+    "archetype": "Os Primeiros Navios",
+    "keywordsUpright": [
+      "Progresso",
+      "Expansão",
+      "Parcerias",
+      "Alcance"
+    ],
+    "keywordsReversed": [
+      "Atrasos",
+      "Obstáculos externos",
+      "Visão curta"
+    ],
+    "summary": "Os esforços iniciais começam a ganhar alcance e horizonte.",
+    "symbolKey": "wands",
+    "imageUrl": "/cards/tarot/tarot-wands-03.jpg"
+  },
+  {
+    "id": "tarot-wands-04",
+    "deckId": "tarot-classico",
+    "number": 25,
+    "numeral": "4",
+    "name": "Quatro de Paus",
+    "arcana": "minor",
+    "suit": "paus",
+    "element": "Fogo",
+    "archetype": "A Celebração Estável",
+    "keywordsUpright": [
+      "Harmonia",
+      "Lar",
+      "Conquista",
+      "Alegria"
+    ],
+    "keywordsReversed": [
+      "Tensão doméstica",
+      "Transição",
+      "Instabilidade"
+    ],
+    "summary": "Marco de estabilidade e celebração compartilhada após um esforço bem feito.",
+    "symbolKey": "wands",
+    "imageUrl": "/cards/tarot/tarot-wands-04.jpg"
+  },
+  {
+    "id": "tarot-wands-05",
+    "deckId": "tarot-classico",
+    "number": 26,
+    "numeral": "5",
+    "name": "Cinco de Paus",
+    "arcana": "minor",
+    "suit": "paus",
+    "element": "Fogo",
+    "archetype": "O Atrito Construtivo",
+    "keywordsUpright": [
+      "Competição",
+      "Debate",
+      "Energia dispersa",
+      "Desafio"
+    ],
+    "keywordsReversed": [
+      "Evitar conflito",
+      "Tensão velada",
+      "Acordo forçado"
+    ],
+    "summary": "Muitas vozes e energias disputando espaço; pede foco para transformar atrito em treino.",
+    "symbolKey": "wands",
+    "imageUrl": "/cards/tarot/tarot-wands-05.jpg"
+  },
+  {
+    "id": "tarot-wands-06",
+    "deckId": "tarot-classico",
+    "number": 27,
+    "numeral": "6",
+    "name": "Seis de Paus",
+    "arcana": "minor",
+    "suit": "paus",
+    "element": "Fogo",
+    "archetype": "A Vitória Reconhecida",
+    "keywordsUpright": [
+      "Reconhecimento",
+      "Êxito",
+      "Confiança",
+      "Liderança"
+    ],
+    "keywordsReversed": [
+      "Vaidade",
+      "Atraso no mérito",
+      "Dúvida"
+    ],
+    "summary": "Avanço público e merecido; caminhe com dignidade sem perder a humildade.",
+    "symbolKey": "wands",
+    "imageUrl": "/cards/tarot/tarot-wands-06.jpg"
+  },
+  {
+    "id": "tarot-wands-07",
+    "deckId": "tarot-classico",
+    "number": 28,
+    "numeral": "7",
+    "name": "Sete de Paus",
+    "arcana": "minor",
+    "suit": "paus",
+    "element": "Fogo",
+    "archetype": "A Posição Defendida",
+    "keywordsUpright": [
+      "Coragem",
+      "Persistência",
+      "Firmeza",
+      "Autodefesa"
+    ],
+    "keywordsReversed": [
+      "Exaustão",
+      "Ceder à pressão",
+      "Defensiva"
+    ],
+    "summary": "Mesmo sob pressão de vários lados, sua posição se sustenta pela convicção.",
+    "symbolKey": "wands",
+    "imageUrl": "/cards/tarot/tarot-wands-07.jpg"
+  },
+  {
+    "id": "tarot-wands-08",
+    "deckId": "tarot-classico",
+    "number": 29,
+    "numeral": "8",
+    "name": "Oito de Paus",
+    "arcana": "minor",
+    "suit": "paus",
+    "element": "Fogo",
+    "archetype": "As Flechas em Voo",
+    "keywordsUpright": [
+      "Velocidade",
+      "Notícias",
+      "Movimento",
+      "Sincronia"
+    ],
+    "keywordsReversed": [
+      "Pressa",
+      "Atrasos",
+      "Ruído de comunicação"
+    ],
+    "summary": "Acontecimentos aceleram rapidamente; mensagens e respostas chegam sem demora.",
+    "symbolKey": "wands",
+    "imageUrl": "/cards/tarot/tarot-wands-08.jpg"
+  },
+  {
+    "id": "tarot-wands-09",
+    "deckId": "tarot-classico",
+    "number": 30,
+    "numeral": "9",
+    "name": "Nove de Paus",
+    "arcana": "minor",
+    "suit": "paus",
+    "element": "Fogo",
+    "archetype": "A Última Guarda",
+    "keywordsUpright": [
+      "Resiliência",
+      "Experiência",
+      "Cautela",
+      "Fôlego"
+    ],
+    "keywordsReversed": [
+      "Cansaço extremo",
+      "Paranoia",
+      "Desistência"
+    ],
+    "summary": "Cicatrizes do caminho ensinaram vigilância; falta pouco para concluir a travessia.",
+    "symbolKey": "wands",
+    "imageUrl": "/cards/tarot/tarot-wands-09.jpg"
+  },
+  {
+    "id": "tarot-wands-10",
+    "deckId": "tarot-classico",
+    "number": 31,
+    "numeral": "10",
+    "name": "Dez de Paus",
+    "arcana": "minor",
+    "suit": "paus",
+    "element": "Fogo",
+    "archetype": "O Peso das Responsabilidades",
+    "keywordsUpright": [
+      "Sobrecarga",
+      "Dever",
+      "Esforço final",
+      "Persistência"
+    ],
+    "keywordsReversed": [
+      "Delegação urgente",
+      "Colapso",
+      "Fardo alheio"
+    ],
+    "summary": "Carregar tudo sozinho esgota o entusiasmo; hora de priorizar e delegar.",
+    "symbolKey": "wands",
+    "imageUrl": "/cards/tarot/tarot-wands-10.jpg"
+  },
+  {
+    "id": "tarot-wands-11",
+    "deckId": "tarot-classico",
+    "number": 32,
+    "numeral": "P",
+    "name": "Pajem de Paus",
+    "arcana": "minor",
+    "suit": "paus",
+    "element": "Fogo",
+    "archetype": "O Mensageiro do Fogo",
+    "keywordsUpright": [
+      "Curiosidade",
+      "Entusiasmo",
+      "Boa notícia",
+      "Exploração"
+    ],
+    "keywordsReversed": [
+      "Imaturidade",
+      "Promessas vazias",
+      "Dispersão"
+    ],
+    "summary": "Espírito livre e curioso trazendo ideias vibrantes e convites inesperados.",
+    "symbolKey": "wands",
+    "imageUrl": "/cards/tarot/tarot-wands-11.jpg"
+  },
+  {
+    "id": "tarot-wands-12",
+    "deckId": "tarot-classico",
+    "number": 33,
+    "numeral": "C",
+    "name": "Cavaleiro de Paus",
+    "arcana": "minor",
+    "suit": "paus",
+    "element": "Fogo",
+    "archetype": "O Ímpeto Audaz",
+    "keywordsUpright": [
+      "Ação rápida",
+      "Aventura",
+      "Coragem",
+      "Paixão"
+    ],
+    "keywordsReversed": [
+      "Imprudência",
+      "Impaciência",
+      "Irritabilidade"
+    ],
+    "summary": "Movimento intenso e apaixonado que avança sem medo, pedindo apenas direção.",
+    "symbolKey": "wands",
+    "imageUrl": "/cards/tarot/tarot-wands-12.jpg"
+  },
+  {
+    "id": "tarot-wands-13",
+    "deckId": "tarot-classico",
+    "number": 34,
+    "numeral": "Ra",
+    "name": "Rainha de Paus",
+    "arcana": "minor",
+    "suit": "paus",
+    "element": "Fogo",
+    "archetype": "A Presença Magnética",
+    "keywordsUpright": [
+      "Carisma",
+      "Autoconfiança",
+      "Criatividade",
+      "Calor"
+    ],
+    "keywordsReversed": [
+      "Ciúme",
+      "Exigência",
+      "Insegurança oculta"
+    ],
+    "summary": "Brilho próprio, independência calorosa e capacidade natural de inspirar.",
+    "symbolKey": "wands",
+    "imageUrl": "/cards/tarot/tarot-wands-13.jpg"
+  },
+  {
+    "id": "tarot-wands-14",
+    "deckId": "tarot-classico",
+    "number": 35,
+    "numeral": "Re",
+    "name": "Rei de Paus",
+    "arcana": "minor",
+    "suit": "paus",
+    "element": "Fogo",
+    "archetype": "O Visionário Empreendedor",
+    "keywordsUpright": [
+      "Visão estratégica",
+      "Liderança",
+      "Audácia",
+      "Honra"
+    ],
+    "keywordsReversed": [
+      "Autoritarismo",
+      "Intolerância",
+      "Rigidez"
+    ],
+    "summary": "Liderança madura que enxerga longe e mobiliza pessoas com clareza.",
+    "symbolKey": "wands",
+    "imageUrl": "/cards/tarot/tarot-wands-14.jpg"
+  },
+  {
+    "id": "tarot-cups-01",
+    "deckId": "tarot-classico",
+    "number": 36,
+    "numeral": "Ás",
+    "name": "Ás de Copas",
+    "arcana": "minor",
+    "suit": "copas",
+    "element": "Água",
+    "archetype": "A Fonte do Sentir",
+    "keywordsUpright": [
+      "Amor",
+      "Abertura",
+      "Intuição",
+      "Renovação"
+    ],
+    "keywordsReversed": [
+      "Bloqueio emocional",
+      "Contenção",
+      "Desgaste"
+    ],
+    "summary": "Cálice transbordante de afeto genuíno, empatia e inspiração emocional.",
+    "symbolKey": "cups",
+    "imageUrl": "/cards/tarot/tarot-cups-01.jpg"
+  },
+  {
+    "id": "tarot-cups-02",
+    "deckId": "tarot-classico",
+    "number": 37,
+    "numeral": "2",
+    "name": "Dois de Copas",
+    "arcana": "minor",
+    "suit": "copas",
+    "element": "Água",
+    "archetype": "O Encontro em Equilíbrio",
+    "keywordsUpright": [
+      "Reciprocidade",
+      "Parceria",
+      "Afeto",
+      "Aliança"
+    ],
+    "keywordsReversed": [
+      "Desencontro",
+      "Quebra de sintonia",
+      "Desequilíbrio"
+    ],
+    "summary": "Troca sincera de sentimentos e respeito mútuo entre duas pessoas.",
+    "symbolKey": "cups",
+    "imageUrl": "/cards/tarot/tarot-cups-02.jpg"
+  },
+  {
+    "id": "tarot-cups-03",
+    "deckId": "tarot-classico",
+    "number": 38,
+    "numeral": "3",
+    "name": "Três de Copas",
+    "arcana": "minor",
+    "suit": "copas",
+    "element": "Água",
+    "archetype": "A Roda da Alegria",
+    "keywordsUpright": [
+      "Amizade",
+      "Celebração",
+      "Apoio",
+      "Leveza"
+    ],
+    "keywordsReversed": [
+      "Excesso",
+      "Fofoca",
+      "Isolamento"
+    ],
+    "summary": "Alegria compartilhada em comunidade, amizades verdadeiras e brindes merecidos.",
+    "symbolKey": "cups",
+    "imageUrl": "/cards/tarot/tarot-cups-03.jpg"
+  },
+  {
+    "id": "tarot-cups-04",
+    "deckId": "tarot-classico",
+    "number": 39,
+    "numeral": "4",
+    "name": "Quatro de Copas",
+    "arcana": "minor",
+    "suit": "copas",
+    "element": "Água",
+    "archetype": "A Apatia Diante da Oferta",
+    "keywordsUpright": [
+      "Tédio",
+      "Introspecção",
+      "Desinteresse",
+      "Pausa"
+    ],
+    "keywordsReversed": [
+      "Despertar",
+      "Nova motivação",
+      "Saída da apatia"
+    ],
+    "summary": "Olhar preso ao que falta enquanto uma nova oportunidade se oferece ao lado.",
+    "symbolKey": "cups",
+    "imageUrl": "/cards/tarot/tarot-cups-04.jpg"
+  },
+  {
+    "id": "tarot-cups-05",
+    "deckId": "tarot-classico",
+    "number": 40,
+    "numeral": "5",
+    "name": "Cinco de Copas",
+    "arcana": "minor",
+    "suit": "copas",
+    "element": "Água",
+    "archetype": "O Luto e o Que Permanece",
+    "keywordsUpright": [
+      "Perda",
+      "Tristeza",
+      "Aprendizado",
+      "Acolhimento"
+    ],
+    "keywordsReversed": [
+      "Superação",
+      "Perdão",
+      "Retomada"
+    ],
+    "summary": "Reconhecer a dor pelo que se derramou sem esquecer as taças que ainda estão de pé.",
+    "symbolKey": "cups",
+    "imageUrl": "/cards/tarot/tarot-cups-05.jpg"
+  },
+  {
+    "id": "tarot-cups-06",
+    "deckId": "tarot-classico",
+    "number": 41,
+    "numeral": "6",
+    "name": "Seis de Copas",
+    "arcana": "minor",
+    "suit": "copas",
+    "element": "Água",
+    "archetype": "A Memória Afetiva",
+    "keywordsUpright": [
+      "Nostalgia",
+      "Ternura",
+      "Infância",
+      "Gentileza"
+    ],
+    "keywordsReversed": [
+      "Apego ao passado",
+      "Idealização",
+      "Estagnação"
+    ],
+    "summary": "Lembranças doces, reencontros ou gestos simples de cuidado desinteressado.",
+    "symbolKey": "cups",
+    "imageUrl": "/cards/tarot/tarot-cups-06.jpg"
+  },
+  {
+    "id": "tarot-cups-07",
+    "deckId": "tarot-classico",
+    "number": 42,
+    "numeral": "7",
+    "name": "Sete de Copas",
+    "arcana": "minor",
+    "suit": "copas",
+    "element": "Água",
+    "archetype": "O Leque de Ilusões",
+    "keywordsUpright": [
+      "Escolhas",
+      "Imaginação",
+      "Desejos",
+      "Sonhos"
+    ],
+    "keywordsReversed": [
+      "Clareza",
+      "Foco realista",
+      "Desilusão útil"
+    ],
+    "summary": "Muitas possibilidades no ar; nem toda miragem tem sustento real — escolha com pé no chão.",
+    "symbolKey": "cups",
+    "imageUrl": "/cards/tarot/tarot-cups-07.jpg"
+  },
+  {
+    "id": "tarot-cups-08",
+    "deckId": "tarot-classico",
+    "number": 43,
+    "numeral": "8",
+    "name": "Oito de Copas",
+    "arcana": "minor",
+    "suit": "copas",
+    "element": "Água",
+    "archetype": "A Partida Silenciosa",
+    "keywordsUpright": [
+      "Desapego",
+      "Busca de sentido",
+      "Coragem",
+      "Transição"
+    ],
+    "keywordsReversed": [
+      "Medo de partir",
+      "Indecisão",
+      "Retorno"
+    ],
+    "summary": "Deixar para trás o que já cumpriu seu papel em busca de verdade mais profunda.",
+    "symbolKey": "cups",
+    "imageUrl": "/cards/tarot/tarot-cups-08.jpg"
+  },
+  {
+    "id": "tarot-cups-09",
+    "deckId": "tarot-classico",
+    "number": 44,
+    "numeral": "9",
+    "name": "Nove de Copas",
+    "arcana": "minor",
+    "suit": "copas",
+    "element": "Água",
+    "archetype": "A Satisfação Plena",
+    "keywordsUpright": [
+      "Contentamento",
+      "Gratidão",
+      "Prazer",
+      "Realização"
+    ],
+    "keywordsReversed": [
+      "Vaidade",
+      "Excesso",
+      "Insatisfação oculta"
+    ],
+    "summary": "A carta dos desejos atendidos e da alegria serena pelo que foi conquistado.",
+    "symbolKey": "cups",
+    "imageUrl": "/cards/tarot/tarot-cups-09.jpg"
+  },
+  {
+    "id": "tarot-cups-10",
+    "deckId": "tarot-classico",
+    "number": 45,
+    "numeral": "10",
+    "name": "Dez de Copas",
+    "arcana": "minor",
+    "suit": "copas",
+    "element": "Água",
+    "archetype": "O Arco-Íris da Paz",
+    "keywordsUpright": [
+      "Plenitude",
+      "Família",
+      "Harmonia",
+      "Pertencimento"
+    ],
+    "keywordsReversed": [
+      "Desarmonia",
+      "Expectativa irreal",
+      "Distância"
+    ],
+    "summary": "Serenidade emocional duradoura e vínculos sustentados por cuidado verdadeiro.",
+    "symbolKey": "cups",
+    "imageUrl": "/cards/tarot/tarot-cups-10.jpg"
+  },
+  {
+    "id": "tarot-cups-11",
+    "deckId": "tarot-classico",
+    "number": 46,
+    "numeral": "P",
+    "name": "Pajem de Copas",
+    "arcana": "minor",
+    "suit": "copas",
+    "element": "Água",
+    "archetype": "O Poeta Intuitivo",
+    "keywordsUpright": [
+      "Sensibilidade",
+      "Mensagem afetiva",
+      "Sonho",
+      "Ternura"
+    ],
+    "keywordsReversed": [
+      "Imaturidade emocional",
+      "Ilusão",
+      "Carência"
+    ],
+    "summary": "Convite doce, sensibilidade artística e abertura sincera para sentir.",
+    "symbolKey": "cups",
+    "imageUrl": "/cards/tarot/tarot-cups-11.jpg"
+  },
+  {
+    "id": "tarot-cups-12",
+    "deckId": "tarot-classico",
+    "number": 47,
+    "numeral": "C",
+    "name": "Cavaleiro de Copas",
+    "arcana": "minor",
+    "suit": "copas",
+    "element": "Água",
+    "archetype": "O Romântico Idealista",
+    "keywordsUpright": [
+      "Romance",
+      "Convite",
+      "Diplomacia",
+      "Encanto"
+    ],
+    "keywordsReversed": [
+      "Irrealismo",
+      "Mudança de humor",
+      "Fuga"
+    ],
+    "summary": "Movimento guiado pelo coração, trazendo propostas afetuosas e gentileza.",
+    "symbolKey": "cups",
+    "imageUrl": "/cards/tarot/tarot-cups-12.jpg"
+  },
+  {
+    "id": "tarot-cups-13",
+    "deckId": "tarot-classico",
+    "number": 48,
+    "numeral": "Ra",
+    "name": "Rainha de Copas",
+    "arcana": "minor",
+    "suit": "copas",
+    "element": "Água",
+    "archetype": "A Empatia Serena",
+    "keywordsUpright": [
+      "Compaixão",
+      "Intuição profunda",
+      "Cuidado",
+      "Escuta"
+    ],
+    "keywordsReversed": [
+      "Absorver dores alheias",
+      "Insegurança",
+      "Dramaticidade"
+    ],
+    "summary": "Maturidade emocional que acolhe sem perder a própria serenidade.",
+    "symbolKey": "cups",
+    "imageUrl": "/cards/tarot/tarot-cups-13.jpg"
+  },
+  {
+    "id": "tarot-cups-14",
+    "deckId": "tarot-classico",
+    "number": 49,
+    "numeral": "Re",
+    "name": "Rei de Copas",
+    "arcana": "minor",
+    "suit": "copas",
+    "element": "Água",
+    "archetype": "O Mestre das Emoções",
+    "keywordsUpright": [
+      "Equilíbrio afetivo",
+      "Sabedoria",
+      "Diplomacia",
+      "Calma"
+    ],
+    "keywordsReversed": [
+      "Frieza defensiva",
+      "Manipulação sutil",
+      "Repressão"
+    ],
+    "summary": "Domínio calmo dos sentimentos, oferecendo conselho justo e presença segura.",
+    "symbolKey": "cups",
+    "imageUrl": "/cards/tarot/tarot-cups-14.jpg"
+  },
+  {
+    "id": "tarot-swords-01",
+    "deckId": "tarot-classico",
+    "number": 50,
+    "numeral": "Ás",
+    "name": "Ás de Espadas",
+    "arcana": "minor",
+    "suit": "espadas",
+    "element": "Ar",
+    "archetype": "O Corte da Clareza",
+    "keywordsUpright": [
+      "Verdade",
+      "Decisão",
+      "Lucidez",
+      "Foco"
+    ],
+    "keywordsReversed": [
+      "Confusão mental",
+      "Argumento duro",
+      "Indecisão"
+    ],
+    "summary": "Espada erguida que corta neblinas e revela uma ideia ou verdade incontestável.",
+    "symbolKey": "swords",
+    "imageUrl": "/cards/tarot/tarot-swords-01.jpg"
+  },
+  {
+    "id": "tarot-swords-02",
+    "deckId": "tarot-classico",
+    "number": 51,
+    "numeral": "2",
+    "name": "Dois de Espadas",
+    "arcana": "minor",
+    "suit": "espadas",
+    "element": "Ar",
+    "archetype": "A Trégua em Suspenso",
+    "keywordsUpright": [
+      "Impasse",
+      "Equilíbrio tenso",
+      "Escolha adiada",
+      "Pausa"
+    ],
+    "keywordsReversed": [
+      "Decisão forçada",
+      "Sobrecarga",
+      "Verdade exposta"
+    ],
+    "summary": "Vendar os olhos mantém a paz aparente, mas a escolha continua pedindo coragem.",
+    "symbolKey": "swords",
+    "imageUrl": "/cards/tarot/tarot-swords-02.jpg"
+  },
+  {
+    "id": "tarot-swords-03",
+    "deckId": "tarot-classico",
+    "number": 52,
+    "numeral": "3",
+    "name": "Três de Espadas",
+    "arcana": "minor",
+    "suit": "espadas",
+    "element": "Ar",
+    "archetype": "A Dor que Limpa",
+    "keywordsUpright": [
+      "Magoa",
+      "Verdade dura",
+      "Luto",
+      "Liberação"
+    ],
+    "keywordsReversed": [
+      "Cura gradual",
+      "Perdão",
+      "Resistência à dor"
+    ],
+    "summary": "Verdade cortante que fere ilusões, mas inicia a limpeza emocional necessária.",
+    "symbolKey": "swords",
+    "imageUrl": "/cards/tarot/tarot-swords-03.jpg"
+  },
+  {
+    "id": "tarot-swords-04",
+    "deckId": "tarot-classico",
+    "number": 53,
+    "numeral": "4",
+    "name": "Quatro de Espadas",
+    "arcana": "minor",
+    "suit": "espadas",
+    "element": "Ar",
+    "archetype": "O Repouso Estratégico",
+    "keywordsUpright": [
+      "Descanso",
+      "Recuperação",
+      "Silêncio",
+      "Trégua"
+    ],
+    "keywordsReversed": [
+      "Esgotamento",
+      "Inquietação",
+      "Retorno à ação"
+    ],
+    "summary": "Pausa indispensável para acalmar a mente antes da próxima etapa.",
+    "symbolKey": "swords",
+    "imageUrl": "/cards/tarot/tarot-swords-04.jpg"
+  },
+  {
+    "id": "tarot-swords-05",
+    "deckId": "tarot-classico",
+    "number": 54,
+    "numeral": "5",
+    "name": "Cinco de Espadas",
+    "arcana": "minor",
+    "suit": "espadas",
+    "element": "Ar",
+    "archetype": "A Vitória Vazia",
+    "keywordsUpright": [
+      "Conflito",
+      "Ego",
+      "Desgaste",
+      "Orgulho"
+    ],
+    "keywordsReversed": [
+      "Reconciliação",
+      "Fim da disputa",
+      "Aprendizado"
+    ],
+    "summary": "Vencer uma discussão a qualquer custo pode custar vínculos importantes.",
+    "symbolKey": "swords",
+    "imageUrl": "/cards/tarot/tarot-swords-05.jpg"
+  },
+  {
+    "id": "tarot-swords-06",
+    "deckId": "tarot-classico",
+    "number": 55,
+    "numeral": "6",
+    "name": "Seis de Espadas",
+    "arcana": "minor",
+    "suit": "espadas",
+    "element": "Ar",
+    "archetype": "A Travessia para Águas Calmas",
+    "keywordsUpright": [
+      "Transição",
+      "Alívio",
+      "Mudança",
+      "Cura"
+    ],
+    "keywordsReversed": [
+      "Bagagem emocional",
+      "Resistência",
+      "Atraso"
+    ],
+    "summary": "Afastamento gradual de águas turbulentas rumo a um cenário mais sereno.",
+    "symbolKey": "swords",
+    "imageUrl": "/cards/tarot/tarot-swords-06.jpg"
+  },
+  {
+    "id": "tarot-swords-07",
+    "deckId": "tarot-classico",
+    "number": 56,
+    "numeral": "7",
+    "name": "Sete de Espadas",
+    "arcana": "minor",
+    "suit": "espadas",
+    "element": "Ar",
+    "archetype": "A Estratégia Silenciosa",
+    "keywordsUpright": [
+      "Astúcia",
+      "Discrição",
+      "Plano",
+      "Autoproteção"
+    ],
+    "keywordsReversed": [
+      "Segredo exposto",
+      "Autoengano",
+      "Culpa"
+    ],
+    "summary": "Agir com discrição e inteligência; atenção para não se enganar ou omitir o essencial.",
+    "symbolKey": "swords",
+    "imageUrl": "/cards/tarot/tarot-swords-07.jpg"
+  },
+  {
+    "id": "tarot-swords-08",
+    "deckId": "tarot-classico",
+    "number": 57,
+    "numeral": "8",
+    "name": "Oito de Espadas",
+    "arcana": "minor",
+    "suit": "espadas",
+    "element": "Ar",
+    "archetype": "As Amarras Mentais",
+    "keywordsUpright": [
+      "Crença limitante",
+      "Medo",
+      "Paralisia",
+      "Dúvida"
+    ],
+    "keywordsReversed": [
+      "Libertação",
+      "Clareza",
+      "Coragem"
+    ],
+    "summary": "As vendas e espadas parecem fechar o caminho, mas a saída começa ao mudar o pensamento.",
+    "symbolKey": "swords",
+    "imageUrl": "/cards/tarot/tarot-swords-08.jpg"
+  },
+  {
+    "id": "tarot-swords-09",
+    "deckId": "tarot-classico",
+    "number": 58,
+    "numeral": "9",
+    "name": "Nove de Espadas",
+    "arcana": "minor",
+    "suit": "espadas",
+    "element": "Ar",
+    "archetype": "A Vigília da Ansiedade",
+    "keywordsUpright": [
+      "Preocupação",
+      "Insônia",
+      "Culpa",
+      "Medo"
+    ],
+    "keywordsReversed": [
+      "Alívio",
+      "Perspectiva",
+      "Apoio"
+    ],
+    "summary": "Pensamentos noturnos ampliam temores que à luz do dia são bem menores.",
+    "symbolKey": "swords",
+    "imageUrl": "/cards/tarot/tarot-swords-09.jpg"
+  },
+  {
+    "id": "tarot-swords-10",
+    "deckId": "tarot-classico",
+    "number": 59,
+    "numeral": "10",
+    "name": "Dez de Espadas",
+    "arcana": "minor",
+    "suit": "espadas",
+    "element": "Ar",
+    "archetype": "O Fim da Noite Longa",
+    "keywordsUpright": [
+      "Encerramento total",
+      "Alívio",
+      "Recomeço",
+      "Verdade"
+    ],
+    "keywordsReversed": [
+      "Recuperação",
+      "Resistência ao fim",
+      "Renovação"
+    ],
+    "summary": "O ponto mais escuro marca exatamente o instante antes do amanhecer.",
+    "symbolKey": "swords",
+    "imageUrl": "/cards/tarot/tarot-swords-10.jpg"
+  },
+  {
+    "id": "tarot-swords-11",
+    "deckId": "tarot-classico",
+    "number": 60,
+    "numeral": "P",
+    "name": "Pajem de Espadas",
+    "arcana": "minor",
+    "suit": "espadas",
+    "element": "Ar",
+    "archetype": "O Observador Ágil",
+    "keywordsUpright": [
+      "Curiosidade",
+      "Análise",
+      "Vigilância",
+      "Ideias"
+    ],
+    "keywordsReversed": [
+      "Fofoca",
+      "Sarcasmo",
+      "Pressa verbal"
+    ],
+    "summary": "Mente rápida e questionadora atenta aos fatos e detalhes.",
+    "symbolKey": "swords",
+    "imageUrl": "/cards/tarot/tarot-swords-11.jpg"
+  },
+  {
+    "id": "tarot-swords-12",
+    "deckId": "tarot-classico",
+    "number": 61,
+    "numeral": "C",
+    "name": "Cavaleiro de Espadas",
+    "arcana": "minor",
+    "suit": "espadas",
+    "element": "Ar",
+    "archetype": "O Mensageiro Direto",
+    "keywordsUpright": [
+      "Rapidez",
+      "Franqueza",
+      "Foco",
+      "Debate"
+    ],
+    "keywordsReversed": [
+      "Agressividade",
+      "Impulsividade",
+      "Atropelo"
+    ],
+    "summary": "Avanço veloz e direto ao ponto; cuide para a franqueza não virar aspereza.",
+    "symbolKey": "swords",
+    "imageUrl": "/cards/tarot/tarot-swords-12.jpg"
+  },
+  {
+    "id": "tarot-swords-13",
+    "deckId": "tarot-classico",
+    "number": 62,
+    "numeral": "Ra",
+    "name": "Rainha de Espadas",
+    "arcana": "minor",
+    "suit": "espadas",
+    "element": "Ar",
+    "archetype": "A Lucidez Independente",
+    "keywordsUpright": [
+      "Clareza",
+      "Limites",
+      "Objetividade",
+      "Verdade"
+    ],
+    "keywordsReversed": [
+      "Frieza",
+      "Amargura",
+      "Crítica severa"
+    ],
+    "summary": "Discernimento afiado nascido da experiência; sabe dizer não com elegância.",
+    "symbolKey": "swords",
+    "imageUrl": "/cards/tarot/tarot-swords-13.jpg"
+  },
+  {
+    "id": "tarot-swords-14",
+    "deckId": "tarot-classico",
+    "number": 63,
+    "numeral": "Re",
+    "name": "Rei de Espadas",
+    "arcana": "minor",
+    "suit": "espadas",
+    "element": "Ar",
+    "archetype": "O Juízo Imparcial",
+    "keywordsUpright": [
+      "Autoridade mental",
+      "Ética",
+      "Lógica",
+      "Estratégia"
+    ],
+    "keywordsReversed": [
+      "Rigidez",
+      "Manipulação intelectual",
+      "Frieza"
+    ],
+    "summary": "Pensamento estruturado, justo e estratégico guiado por princípios claros.",
+    "symbolKey": "swords",
+    "imageUrl": "/cards/tarot/tarot-swords-14.jpg"
+  },
+  {
+    "id": "tarot-pentacles-01",
+    "deckId": "tarot-classico",
+    "number": 64,
+    "numeral": "Ás",
+    "name": "Ás de Ouros",
+    "arcana": "minor",
+    "suit": "ouros",
+    "element": "Terra",
+    "archetype": "A Semente Material",
+    "keywordsUpright": [
+      "Prosperidade",
+      "Oportunidade",
+      "Saúde",
+      "Base"
+    ],
+    "keywordsReversed": [
+      "Atraso financeiro",
+      "Desperdício",
+      "Falta de foco"
+    ],
+    "summary": "Oferta concreta de trabalho, recurso ou estabilidade pronta para ser cultivada.",
+    "symbolKey": "pentacles",
+    "imageUrl": "/cards/tarot/tarot-pentacles-01.jpg"
+  },
+  {
+    "id": "tarot-pentacles-02",
+    "deckId": "tarot-classico",
+    "number": 65,
+    "numeral": "2",
+    "name": "Dois de Ouros",
+    "arcana": "minor",
+    "suit": "ouros",
+    "element": "Terra",
+    "archetype": "O Equilíbrio Dinâmico",
+    "keywordsUpright": [
+      "Adaptação",
+      "Malabarismo",
+      "Flexibilidade",
+      "Ritmo"
+    ],
+    "keywordsReversed": [
+      "Desorganização",
+      "Sobrecarga",
+      "Desequilíbrio"
+    ],
+    "summary": "Conciliar múltiplas demandas com leveza e bom senso financeiro.",
+    "symbolKey": "pentacles",
+    "imageUrl": "/cards/tarot/tarot-pentacles-02.jpg"
+  },
+  {
+    "id": "tarot-pentacles-03",
+    "deckId": "tarot-classico",
+    "number": 66,
+    "numeral": "3",
+    "name": "Três de Ouros",
+    "arcana": "minor",
+    "suit": "ouros",
+    "element": "Terra",
+    "archetype": "A Obra em Conjunto",
+    "keywordsUpright": [
+      "Competência",
+      "Colaboração",
+      "Qualidade",
+      "Reconhecimento"
+    ],
+    "keywordsReversed": [
+      "Falta de sintonia",
+      "Trabalho solitário",
+      "Pressa"
+    ],
+    "summary": "Maestria técnica somada ao trabalho em equipe construindo algo duradouro.",
+    "symbolKey": "pentacles",
+    "imageUrl": "/cards/tarot/tarot-pentacles-03.jpg"
+  },
+  {
+    "id": "tarot-pentacles-04",
+    "deckId": "tarot-classico",
+    "number": 67,
+    "numeral": "4",
+    "name": "Quatro de Ouros",
+    "arcana": "minor",
+    "suit": "ouros",
+    "element": "Terra",
+    "archetype": "A Guarda Segura",
+    "keywordsUpright": [
+      "Segurança",
+      "Poupança",
+      "Conservação",
+      "Controle"
+    ],
+    "keywordsReversed": [
+      "Apego excessivo",
+      "Avareza",
+      "Medo de perder"
+    ],
+    "summary": "Proteger recursos é sábio, desde que a cautela não vire prisão.",
+    "symbolKey": "pentacles",
+    "imageUrl": "/cards/tarot/tarot-pentacles-04.jpg"
+  },
+  {
+    "id": "tarot-pentacles-05",
+    "deckId": "tarot-classico",
+    "number": 68,
+    "numeral": "5",
+    "name": "Cinco de Ouros",
+    "arcana": "minor",
+    "suit": "ouros",
+    "element": "Terra",
+    "archetype": "O Abrigo Próximo",
+    "keywordsUpright": [
+      "Escassez temporária",
+      "Apoio",
+      "Superação",
+      "Humildade"
+    ],
+    "keywordsReversed": [
+      "Recuperação",
+      "Alívio",
+      "Recomeço"
+    ],
+    "summary": "Mesmo no frio da dificuldade, a ajuda ou saída está logo ao lado — peça e aceite apoio.",
+    "symbolKey": "pentacles",
+    "imageUrl": "/cards/tarot/tarot-pentacles-05.jpg"
+  },
+  {
+    "id": "tarot-pentacles-06",
+    "deckId": "tarot-classico",
+    "number": 69,
+    "numeral": "6",
+    "name": "Seis de Ouros",
+    "arcana": "minor",
+    "suit": "ouros",
+    "element": "Terra",
+    "archetype": "A Balança Generosa",
+    "keywordsUpright": [
+      "Generosidade",
+      "Troca justa",
+      "Apoio",
+      "Equilíbrio"
+    ],
+    "keywordsReversed": [
+      "Dívida",
+      "Desigualdade",
+      "Interesse oculto"
+    ],
+    "summary": "Fluxo saudável entre dar e receber com justiça e transparência.",
+    "symbolKey": "pentacles",
+    "imageUrl": "/cards/tarot/tarot-pentacles-06.jpg"
+  },
+  {
+    "id": "tarot-pentacles-07",
+    "deckId": "tarot-classico",
+    "number": 70,
+    "numeral": "7",
+    "name": "Sete de Ouros",
+    "arcana": "minor",
+    "suit": "ouros",
+    "element": "Terra",
+    "archetype": "A Espera pela Colheita",
+    "keywordsUpright": [
+      "Paciência",
+      "Avaliação",
+      "Investimento",
+      "Maturação"
+    ],
+    "keywordsReversed": [
+      "Impaciência",
+      "Desânimo",
+      "Retorno lento"
+    ],
+    "summary": "O plantio já foi feito; avalie o progresso sem arrancar a planta antes da hora.",
+    "symbolKey": "pentacles",
+    "imageUrl": "/cards/tarot/tarot-pentacles-07.jpg"
+  },
+  {
+    "id": "tarot-pentacles-08",
+    "deckId": "tarot-classico",
+    "number": 71,
+    "numeral": "8",
+    "name": "Oito de Ouros",
+    "arcana": "minor",
+    "suit": "ouros",
+    "element": "Terra",
+    "archetype": "O Ofício Dedicado",
+    "keywordsUpright": [
+      "Disciplina",
+      "Aperfeiçoamento",
+      "Foco",
+      "Trabalho"
+    ],
+    "keywordsReversed": [
+      "Perfeccionismo",
+      "Rotina cansativa",
+      "Atalho"
+    ],
+    "summary": "Repetição cuidadosa que transforma esforço diário em excelência.",
+    "symbolKey": "pentacles",
+    "imageUrl": "/cards/tarot/tarot-pentacles-08.jpg"
+  },
+  {
+    "id": "tarot-pentacles-09",
+    "deckId": "tarot-classico",
+    "number": 72,
+    "numeral": "9",
+    "name": "Nove de Ouros",
+    "arcana": "minor",
+    "suit": "ouros",
+    "element": "Terra",
+    "archetype": "O Jardim Conquistado",
+    "keywordsUpright": [
+      "Autonomia",
+      "Conforto",
+      "Elegância",
+      "Colheita"
+    ],
+    "keywordsReversed": [
+      "Dependência",
+      "Gasto impulsivo",
+      "Solidão"
+    ],
+    "summary": "Desfrutar com serenidade dos frutos construídos pelo próprio mérito.",
+    "symbolKey": "pentacles",
+    "imageUrl": "/cards/tarot/tarot-pentacles-09.jpg"
+  },
+  {
+    "id": "tarot-pentacles-10",
+    "deckId": "tarot-classico",
+    "number": 73,
+    "numeral": "10",
+    "name": "Dez de Ouros",
+    "arcana": "minor",
+    "suit": "ouros",
+    "element": "Terra",
+    "archetype": "O Legado Duradouro",
+    "keywordsUpright": [
+      "Estabilidade",
+      "Patrimônio",
+      "Família",
+      "Continuidade"
+    ],
+    "keywordsReversed": [
+      "Disputa material",
+      "Instabilidade",
+      "Apego"
+    ],
+    "summary": "Solidez construída para atravessar gerações, unindo recursos e pertencimento.",
+    "symbolKey": "pentacles",
+    "imageUrl": "/cards/tarot/tarot-pentacles-10.jpg"
+  },
+  {
+    "id": "tarot-pentacles-11",
+    "deckId": "tarot-classico",
+    "number": 74,
+    "numeral": "P",
+    "name": "Pajem de Ouros",
+    "arcana": "minor",
+    "suit": "ouros",
+    "element": "Terra",
+    "archetype": "O Aprendiz Dedicado",
+    "keywordsUpright": [
+      "Estudo",
+      "Início prático",
+      "Atenção",
+      "Disciplina"
+    ],
+    "keywordsReversed": [
+      "Procrastinação",
+      "Distração",
+      "Falta de plano"
+    ],
+    "summary": "Vontade genuína de aprender um ofício e dar forma concreta a novas metas.",
+    "symbolKey": "pentacles",
+    "imageUrl": "/cards/tarot/tarot-pentacles-11.jpg"
+  },
+  {
+    "id": "tarot-pentacles-12",
+    "deckId": "tarot-classico",
+    "number": 75,
+    "numeral": "C",
+    "name": "Cavaleiro de Ouros",
+    "arcana": "minor",
+    "suit": "ouros",
+    "element": "Terra",
+    "archetype": "O Construtor Constante",
+    "keywordsUpright": [
+      "Constância",
+      "Confiabilidade",
+      "Método",
+      "Persistência"
+    ],
+    "keywordsReversed": [
+      "Estagnação",
+      "Teimosia",
+      "Tédio"
+    ],
+    "summary": "Passo lento porém inabalável; quem mantém o ritmo constante sempre chega.",
+    "symbolKey": "pentacles",
+    "imageUrl": "/cards/tarot/tarot-pentacles-12.jpg"
+  },
+  {
+    "id": "tarot-pentacles-13",
+    "deckId": "tarot-classico",
+    "number": 76,
+    "numeral": "Ra",
+    "name": "Rainha de Ouros",
+    "arcana": "minor",
+    "suit": "ouros",
+    "element": "Terra",
+    "archetype": "A Guardiã da Abundância",
+    "keywordsUpright": [
+      "Cuidado prático",
+      "Conforto",
+      "Generosidade",
+      "Saúde"
+    ],
+    "keywordsReversed": [
+      "Preocupação excessiva",
+      "Autonegligência",
+      "Apego"
+    ],
+    "summary": "Sabedoria prática que nutre o lar, as finanças e o bem-estar físico.",
+    "symbolKey": "pentacles",
+    "imageUrl": "/cards/tarot/tarot-pentacles-13.jpg"
+  },
+  {
+    "id": "tarot-pentacles-14",
+    "deckId": "tarot-classico",
+    "number": 77,
+    "numeral": "Re",
+    "name": "Rei de Ouros",
+    "arcana": "minor",
+    "suit": "ouros",
+    "element": "Terra",
+    "archetype": "O Senhor da Colheita",
+    "keywordsUpright": [
+      "Prosperidade",
+      "Gestão",
+      "Solidez",
+      "Confiabilidade"
+    ],
+    "keywordsReversed": [
+      "Teimosia",
+      "Materialismo",
+      "Controle"
+    ],
+    "summary": "Abundância madura, segurança empresarial e generosidade ancorada na realidade.",
+    "symbolKey": "pentacles",
+    "imageUrl": "/cards/tarot/tarot-pentacles-14.jpg"
+  }
+]

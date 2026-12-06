@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #090b10;
+  --bg-surface: #111520;
+  --bg-elevated: #181e2e;
+  --border-subtle: #1e293b;
+  --border-accent: #2563eb;
+  --accent-primary: #3b82f6;
+  --accent-soft: #60a5fa;
+  --accent-glow: #93c5fd;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --status-reversed: #818cf8;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-cinzel), Georgia, serif;
+    letter-spacing: 0.06em;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select,
+  [role="button"],
+  [tabindex] {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090B10];
+  }
+}
+
+/* Subtle obsidian constellation backdrop */
+.arcana-constellation-bg {
+  background-color: #090b10;
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(59, 130, 246, 0.09) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(96, 165, 250, 0.06) 0%, transparent 45%),
+    radial-gradient(1px 1px at 14% 22%, rgba(147, 197, 253, 0.35) 100%, transparent),
+    radial-gradient(1px 1px at 78% 18%, rgba(147, 197, 253, 0.25) 100%, transparent),
+    radial-gradient(1px 1px at 42% 64%, rgba(96, 165, 250, 0.25) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 88% 52%, rgba(147, 197, 253, 0.3) 100%, transparent),
+    radial-gradient(1px 1px at 26% 84%, rgba(96, 165, 250, 0.22) 100%, transparent);
+}
+
+/* Horizontal scroll-snap carousel for mobile-first Fitts-compliant card selection */
+.scroll-snap-x {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #1e293b transparent;
+}
+
+.scroll-snap-x::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scroll-snap-x::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-snap-x::-webkit-scrollbar-thumb {
+  background-color: #1e293b;
+  border-radius: 9999px;
+}
+
+.scroll-snap-item {
+  scroll-snap-align: center;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.reading-prose {
+  max-width: 65ch;
+  line-height: 1.65;
+}
