@@ -49,6 +49,18 @@
   [tabindex] {
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090B10];
   }
+
+  label {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  input[type="date"] {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
 }
 
 /* Subtle obsidian constellation backdrop */

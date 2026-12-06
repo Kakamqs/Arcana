@@ -34,7 +34,7 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed left-[50%] top-[50%] z-50 grid w-[calc(100%-2rem)] max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 rounded-2xl border border-[#1E293B] bg-[#111520] p-6 text-[#F1F5F9] shadow-2xl max-h-[88dvh] overflow-y-auto',
+        'fixed left-[50%] top-[50%] z-50 grid grid-cols-1 w-[calc(100%-1.5rem)] max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 rounded-2xl border border-[#1E293B] bg-[#111520] p-5 sm:p-6 text-[#F1F5F9] shadow-2xl max-h-[88dvh] overflow-y-auto overflow-x-hidden',
         className
       )}
       {...props}
@@ -55,7 +55,7 @@ const DialogHeader = ({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn('flex flex-col space-y-1.5 text-left pr-6', className)} {...props} />
+  <div className={cn('flex min-w-0 flex-col space-y-1.5 text-left pr-6', className)} {...props} />
 );
 
 const DialogTitle = React.forwardRef<
@@ -64,7 +64,7 @@ const DialogTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn('font-display text-xl font-semibold text-[#F1F5F9]', className)}
+    className={cn('min-w-0 break-words font-display text-xl font-semibold text-[#F1F5F9]', className)}
     {...props}
   />
 ));
@@ -76,7 +76,7 @@ const DialogDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn('text-sm text-[#94A3B8]', className)}
+    className={cn('min-w-0 break-words text-sm text-[#94A3B8]', className)}
     {...props}
   />
 ));

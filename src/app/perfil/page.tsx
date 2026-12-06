@@ -140,9 +140,9 @@ export default function PerfilPage() {
       {/* Personal Preferences */}
       <Card>
         <CardContent className="p-5 sm:p-6">
-          <form onSubmit={handleSaveProfile} className="space-y-5">
-            <div className="space-y-2">
-              <label htmlFor="profile-name" className="text-sm font-medium text-[#F1F5F9]">
+          <form onSubmit={handleSaveProfile} className="min-w-0 max-w-full space-y-5">
+            <div className="min-w-0 max-w-full space-y-2">
+              <label htmlFor="profile-name" className="block break-words text-sm font-medium text-[#F1F5F9]">
                 Seu nome (exibido na saudação e nas tiragens)
               </label>
               <Input
@@ -154,8 +154,8 @@ export default function PerfilPage() {
               />
             </div>
 
-            <div className="space-y-2">
-              <label htmlFor="profile-birthdate" className="text-sm font-medium text-[#F1F5F9]">
+            <div className="min-w-0 max-w-full space-y-2">
+              <label htmlFor="profile-birthdate" className="block break-words text-sm font-medium text-[#F1F5F9]">
                 Data de nascimento (opcional — personaliza a síntese das tiragens)
               </label>
               <Input

@@ -154,9 +154,9 @@ export default function HomePage() {
               Sem cadastro, sem senha e 100% privado no seu dispositivo. Como prefere ser chamado(a)?
             </DialogDescription>
           </DialogHeader>
-          <form onSubmit={handleSaveWelcomeName} className="space-y-4">
-            <div className="space-y-1.5">
-              <label htmlFor="welcome-name" className="text-xs font-medium text-[#94A3B8]">
+          <form onSubmit={handleSaveWelcomeName} className="min-w-0 max-w-full space-y-4">
+            <div className="min-w-0 max-w-full space-y-1.5">
+              <label htmlFor="welcome-name" className="block break-words text-xs font-medium text-[#94A3B8]">
                 Nome ou apelido (opcional)
               </label>
               <Input
@@ -168,8 +168,8 @@ export default function HomePage() {
                 autoFocus
               />
             </div>
-            <div className="space-y-1.5">
-              <label htmlFor="welcome-birthdate" className="text-xs font-medium text-[#94A3B8]">
+            <div className="min-w-0 max-w-full space-y-1.5">
+              <label htmlFor="welcome-birthdate" className="block break-words text-xs font-medium text-[#94A3B8]">
                 Data de nascimento (opcional — personaliza suas tiragens)
               </label>
               <Input

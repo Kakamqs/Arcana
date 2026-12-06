@@ -306,11 +306,11 @@ function NovaConsultaContent() {
               </div>
 
               {/* Personalization: Optional Name & Birth Date */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-[#1E293B] bg-[#090B10] p-3.5">
-                <div className="space-y-1.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-[#1E293B] bg-[#090B10] p-3.5 min-w-0 max-w-full overflow-hidden">
+                <div className="min-w-0 max-w-full space-y-1.5">
                   <label
                     htmlFor="consultant-name"
-                    className="block text-xs font-medium text-[#94A3B8]"
+                    className="block break-words text-xs font-medium text-[#94A3B8]"
                   >
                     Nome da pessoa (opcional)
                   </label>
@@ -322,10 +322,10 @@ function NovaConsultaContent() {
                     maxLength={60}
                   />
                 </div>
-                <div className="space-y-1.5">
+                <div className="min-w-0 max-w-full space-y-1.5">
                   <label
                     htmlFor="consultant-birthdate"
-                    className="block text-xs font-medium text-[#94A3B8]"
+                    className="block break-words text-xs font-medium text-[#94A3B8]"
                   >
                     Data de nascimento (opcional)
                   </label>
