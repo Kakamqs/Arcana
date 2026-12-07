@@ -81,8 +81,15 @@ export default function HomePage() {
       setWelcomeOpen(true);
     }
 
+    let activeDateStr = todayStr;
     const timer = window.setInterval(() => {
-      setNow(new Date());
+      const nextNow = new Date();
+      setNow(nextNow);
+      const nextDateStr = getLocalDateString(nextNow);
+      if (nextDateStr !== activeDateStr) {
+        activeDateStr = nextDateStr;
+        setDailyReading(dailyCardService.getTodayCard(nextDateStr));
+      }
     }, 30_000);
 
     return () => window.clearInterval(timer);
@@ -280,6 +287,9 @@ export default function HomePage() {
                     </p>
                     <p className="text-xs text-[#60A5FA]">
                       Conselho: {dailyCard.renderedAdvice}
+                    </p>
+                    <p className="text-[11px] text-[#94A3B8]">
+                      Salva neste dispositivo para o dia de hoje • Nova carta disponível às 00:00.
                     </p>
                     <div className="pt-2">
                       <Button asChild variant="secondary">
