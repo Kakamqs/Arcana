@@ -11,6 +11,7 @@ import {
   Upload,
   User,
 } from 'lucide-react';
+import { WitchDedicationBanner } from '@/components/brand/WitchDedicationBanner';
 import { DisclaimerFooter } from '@/components/layout/DisclaimerFooter';
 import { usePwa } from '@/components/pwa/PwaProvider';
 import { Badge } from '@/components/ui/badge';
@@ -28,7 +29,11 @@ import { useFeedback } from '@/components/ui/feedback-provider';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { useHydrated } from '@/lib/hooks';
-import { getPersonalArcanaNumber, getZodiacInfo } from '@/lib/personalization';
+import {
+  getPersonalArcanaNumber,
+  getZodiacInfo,
+  isSpecialWitchDate,
+} from '@/lib/personalization';
 import { profileRepository } from '@/repositories/container';
 import { DEFAULT_PROFILE } from '@/repositories/local-profile.repository';
 import type { UserProfile } from '@/types/domain';
@@ -145,6 +150,8 @@ export default function PerfilPage() {
           Perfil, PWA & Backup
         </h1>
       </header>
+
+      {isSpecialWitchDate(profile.birthDate) && <WitchDedicationBanner />}
 
       {/* Personal Preferences */}
       <Card>

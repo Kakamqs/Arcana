@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { Calendar, Compass, Moon, Sparkles, Star, Sun } from 'lucide-react';
 import { CardDetailModal } from '@/components/cards/CardDetailModal';
 import { TarotCardVisual } from '@/components/cards/TarotCardVisual';
+import { WitchDedicationBanner } from '@/components/brand/WitchDedicationBanner';
 import { DisclaimerFooter } from '@/components/layout/DisclaimerFooter';
 import { Badge } from '@/components/ui/badge';
 import { BirthDateInput } from '@/components/ui/birth-date-input';
@@ -20,6 +21,7 @@ import {
   calculateYearArcana,
   calculateYearChallengeArcana,
   getZodiacInfo,
+  isSpecialWitchDate,
 } from '@/lib/personalization';
 import {
   catalogRepository,
@@ -208,6 +210,8 @@ export default function ArcanoPessoalPage() {
           </div>
         </CardContent>
       </Card>
+
+      {isSpecialWitchDate(birthDate) && <WitchDedicationBanner compact />}
 
       {!personalResult || !personalCard || !yearResult || !yearCard ? (
         <Card>

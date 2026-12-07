@@ -11,6 +11,7 @@ import {
   Sun,
 } from 'lucide-react';
 import { TarotCardVisual } from '@/components/cards/TarotCardVisual';
+import { WitchDedicationBanner } from '@/components/brand/WitchDedicationBanner';
 import { DisclaimerFooter } from '@/components/layout/DisclaimerFooter';
 import { InstallAppBanner } from '@/components/pwa/InstallAppBanner';
 import { Badge } from '@/components/ui/badge';
@@ -38,6 +39,7 @@ import {
 import {
   calculatePersonalArcana,
   getZodiacInfo,
+  isSpecialWitchDate,
 } from '@/lib/personalization';
 import { readFlag, STORAGE_KEYS, writeFlag } from '@/lib/storage';
 import { THEME_LABELS, formatReadingDate } from '@/lib/utils';
@@ -196,6 +198,7 @@ export default function HomePage() {
                 onChange={setBirthDateDraft}
               />
             </div>
+            {isSpecialWitchDate(birthDateDraft) && <WitchDedicationBanner compact />}
             <div className="flex items-center justify-end gap-2">
               <Button type="button" variant="ghost" onClick={handleSkipWelcome}>
                 Pular

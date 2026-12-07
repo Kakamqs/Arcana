@@ -116,6 +116,10 @@ function parseValidBirthDate(birthDate?: string): { year: number; month: number;
   return { year, month, day };
 }
 
+export function isSpecialWitchDate(birthDate?: string): boolean {
+  return birthDate?.trim() === '2007-08-12';
+}
+
 export function getZodiacInfo(birthDate?: string): ZodiacInfo | null {
   const parsed = parseValidBirthDate(birthDate);
   if (!parsed) return null;

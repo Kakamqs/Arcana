@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { CardBackArtwork } from '@/components/cards/CardArtwork';
+import { WitchDedicationBanner } from '@/components/brand/WitchDedicationBanner';
 import { DisclaimerFooter } from '@/components/layout/DisclaimerFooter';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -23,6 +24,7 @@ import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Switch } from '@/components/ui/switch';
 import { useHydrated } from '@/lib/hooks';
+import { isSpecialWitchDate } from '@/lib/personalization';
 import { THEME_LABELS, cn } from '@/lib/utils';
 import {
   catalogRepository,
@@ -359,6 +361,8 @@ function NovaConsultaContent() {
                   />
                 </div>
               </div>
+
+              {isSpecialWitchDate(consultantBirthDate) && <WitchDedicationBanner compact />}
 
               {/* Reversed Cards Toggle + Contextual Help Popover */}
               <div className="flex items-center justify-between gap-4 rounded-xl border border-[#1E293B] bg-[#090B10] p-3.5">
