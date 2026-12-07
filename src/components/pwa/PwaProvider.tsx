@@ -1,7 +1,10 @@
 'use client';
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { Download, X } from 'lucide-react';
 import { InstallPwaModal } from '@/components/pwa/InstallPwaModal';
+import { Button } from '@/components/ui/button';
+import { readFlag, STORAGE_KEYS, writeFlag } from '@/lib/storage';
 
 interface BeforeInstallPromptEvent extends Event {
   readonly platforms: string[];
@@ -38,6 +41,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
   const [isInstalled, setIsInstalled] = useState(false);
   const [isIos, setIsIos] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [autoToastVisible, setAutoToastVisible] = useState(false);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -62,11 +66,15 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
+      if (!standaloneMatch && !readFlag(STORAGE_KEYS.PWA_DISMISSED)) {
+        setAutoToastVisible(true);
+      }
     };
 
     const handleAppInstalled = () => {
       setIsInstalled(true);
       setDeferredPrompt(null);
+      setAutoToastVisible(false);
       setGuideOpen(false);
     };
 
@@ -84,6 +92,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
       setGuideOpen(true);
       return;
     }
+    setAutoToastVisible(false);
     await deferredPrompt.prompt();
     const choice = await deferredPrompt.userChoice;
     if (choice.outcome === 'accepted') {
@@ -91,6 +100,11 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
     }
     setDeferredPrompt(null);
   }, [deferredPrompt]);
+
+  const dismissAutoToast = () => {
+    writeFlag(STORAGE_KEYS.PWA_DISMISSED, true);
+    setAutoToastVisible(false);
+  };
 
   const openGuide = useCallback(() => {
     setGuideOpen(true);
@@ -107,6 +121,41 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
+
+      {/* Auto-surfacing 1-tap native install toast when browser emits beforeinstallprompt */}
+      {autoToastVisible && !isInstalled && Boolean(deferredPrompt) && (
+        <div
+          role="region"
+          aria-label="Instalar aplicativo ARCANA"
+          className="fixed bottom-24 right-4 left-4 md:left-auto md:bottom-6 md:right-6 md:w-88 z-50 rounded-2xl border border-[#3B82F6]/60 bg-[#111520]/95 p-3.5 shadow-2xl backdrop-blur-md"
+        >
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-[#F1F5F9]">
+                Instalar ARCANA no aparelho
+              </p>
+              <p className="text-[11px] text-[#94A3B8]">
+                Acesso direto da tela inicial, mesmo offline.
+              </p>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <Button size="sm" onClick={promptInstall}>
+                <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
+                Instalar
+              </Button>
+              <button
+                type="button"
+                onClick={dismissAutoToast}
+                aria-label="Fechar aviso de instalação"
+                className="rounded-lg p-1.5 text-[#94A3B8] hover:bg-[#181E2E] hover:text-[#F1F5F9] cursor-pointer"
+              >
+                <X className="h-4 w-4" strokeWidth={1.5} />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <InstallPwaModal
         open={guideOpen}
         onOpenChange={setGuideOpen}

@@ -97,6 +97,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <ArcanaLogo size="sm" />
         </Link>
         <div className="flex items-center gap-2">
+          {!isInstalled && canPromptInstall && (
+            <button
+              type="button"
+              onClick={promptInstall}
+              className="inline-flex items-center gap-1 rounded-lg border border-[#2563EB]/50 bg-[#3B82F6]/20 px-2.5 py-1.5 text-xs font-medium text-[#93C5FD] hover:bg-[#3B82F6]/30 cursor-pointer"
+            >
+              <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
+              Instalar
+            </button>
+          )}
           <Link
             href="/tiragens"
             className={cn(
