@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { TarotCardVisual } from '@/components/cards/TarotCardVisual';
 import { DisclaimerFooter } from '@/components/layout/DisclaimerFooter';
+import { ShareReadingButton } from '@/components/readings/ShareReadingButton';
 import { SpreadTable } from '@/components/readings/SpreadTable';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -124,14 +125,17 @@ export default function ResultadoPage() {
             </span>
           </div>
 
-          <Button
-            variant={isFavorite ? 'default' : 'secondary'}
-            size="sm"
-            onClick={handleToggleFavorite}
-          >
-            <Bookmark className="h-3.5 w-3.5" strokeWidth={1.5} />
-            {isFavorite ? 'Favoritada' : 'Favoritar'}
-          </Button>
+          <div className="flex items-center gap-2">
+            <ShareReadingButton reading={reading} />
+            <Button
+              variant={isFavorite ? 'default' : 'secondary'}
+              size="sm"
+              onClick={handleToggleFavorite}
+            >
+              <Bookmark className="h-3.5 w-3.5" strokeWidth={1.5} />
+              {isFavorite ? 'Favoritada' : 'Favoritar'}
+            </Button>
+          </div>
         </div>
 
         <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#F1F5F9]">
@@ -319,6 +323,17 @@ export default function ResultadoPage() {
                 </ul>
               </div>
             )}
+
+            <div className="pt-2 border-t border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs text-[#94A3B8]">
+                Quer mostrar sua tiragem para alguém?
+              </span>
+              <ShareReadingButton
+                reading={reading}
+                variant="default"
+                label="Compartilhar síntese"
+              />
+            </div>
           </CardContent>
         </Card>
       )}
