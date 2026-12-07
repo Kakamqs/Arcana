@@ -10,6 +10,19 @@ export interface PersonalArcanaInfo {
   label: string;
 }
 
+export interface ArcanaCalculationResult {
+  number: number; // 1..22
+  cardId: string; // 'tarot-00' (when 22) or 'tarot-01'..'tarot-21'
+  label: string;
+  steps: string[];
+  soulArcana?: {
+    number: number;
+    cardId: string;
+    label: string;
+    step: string;
+  };
+}
+
 export interface PersonalContext {
   name?: string;
   birthDate?: string;
@@ -40,8 +53,46 @@ const MAJOR_ARCANA_NAMES: Record<number, string> = {
   19: 'XIX — O Sol',
   20: 'XX — O Julgamento',
   21: 'XXI — O Mundo',
-  22: '0/XXII — O Louco',
+  22: '0 — O Louco',
 };
+
+function arcanaNumberToCardId(num: number): string {
+  if (num === 22 || num === 0) return 'tarot-00';
+  return `tarot-${String(num).padStart(2, '0')}`;
+}
+
+function reduceDigitsWithSteps(digitString: string): ArcanaCalculationResult {
+  const steps: string[] = [];
+  let currentDigits = digitString.split('').map(Number);
+  let sum = currentDigits.reduce((acc, n) => acc + n, 0);
+  steps.push(`${currentDigits.join(' + ')} = ${sum}`);
+
+  while (sum > 22) {
+    currentDigits = String(sum).split('').map(Number);
+    sum = currentDigits.reduce((acc, n) => acc + n, 0);
+    steps.push(`${currentDigits.join(' + ')} = ${sum}`);
+  }
+
+  let soulArcana: ArcanaCalculationResult['soulArcana'];
+  if (sum >= 10 && sum <= 21) {
+    const soulDigits = String(sum).split('').map(Number);
+    const soulSum = soulDigits.reduce((acc, n) => acc + n, 0);
+    soulArcana = {
+      number: soulSum,
+      cardId: arcanaNumberToCardId(soulSum),
+      label: MAJOR_ARCANA_NAMES[soulSum] ?? `Arcano ${soulSum}`,
+      step: `${soulDigits.join(' + ')} = ${soulSum}`,
+    };
+  }
+
+  return {
+    number: sum,
+    cardId: arcanaNumberToCardId(sum),
+    label: MAJOR_ARCANA_NAMES[sum] ?? `Arcano ${sum}`,
+    steps,
+    soulArcana,
+  };
+}
 
 function parseValidBirthDate(birthDate?: string): { year: number; month: number; day: number } | null {
   if (!birthDate) return null;
@@ -106,25 +157,40 @@ export function getZodiacInfo(birthDate?: string): ZodiacInfo | null {
   return { sign: 'Peixes', element: 'Água' };
 }
 
-export function getPersonalArcanaNumber(birthDate?: string): PersonalArcanaInfo | null {
+export function calculatePersonalArcana(birthDate?: string): ArcanaCalculationResult | null {
   const parsed = parseValidBirthDate(birthDate);
   if (!parsed) return null;
 
-  const digits = `${parsed.year}${String(parsed.month).padStart(2, '0')}${String(
-    parsed.day
-  ).padStart(2, '0')}`;
-  let sum = digits.split('').reduce((acc, ch) => acc + Number(ch), 0);
+  // Brazilian DDMMAAAA order so steps match e.g. 2+7+0+1+2+0+0+7 = 19
+  const digits = `${String(parsed.day).padStart(2, '0')}${String(parsed.month).padStart(
+    2,
+    '0'
+  )}${parsed.year}`;
 
-  while (sum > 22) {
-    sum = String(sum)
-      .split('')
-      .reduce((acc, ch) => acc + Number(ch), 0);
+  return reduceDigitsWithSteps(digits);
+}
+
+export function calculateYearArcana(
+  birthDate?: string,
+  targetYear: number = new Date().getFullYear()
+): ArcanaCalculationResult | null {
+  const parsed = parseValidBirthDate(birthDate);
+  if (!parsed || !Number.isInteger(targetYear) || targetYear < 1900 || targetYear > 2200) {
+    return null;
   }
 
-  return {
-    number: sum,
-    label: MAJOR_ARCANA_NAMES[sum] ?? `Arcano ${sum}`,
-  };
+  const digits = `${String(parsed.day).padStart(2, '0')}${String(parsed.month).padStart(
+    2,
+    '0'
+  )}${targetYear}`;
+
+  return reduceDigitsWithSteps(digits);
+}
+
+export function getPersonalArcanaNumber(birthDate?: string): PersonalArcanaInfo | null {
+  const result = calculatePersonalArcana(birthDate);
+  if (!result) return null;
+  return { number: result.number, label: result.label };
 }
 
 export function buildPersonalContext(

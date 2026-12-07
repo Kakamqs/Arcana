@@ -11,6 +11,7 @@ import {
   Download,
   Home,
   Sparkles,
+  Star,
   User,
 } from 'lucide-react';
 import { ArcanaLogo } from '@/components/brand/ArcanaLogo';
@@ -21,6 +22,7 @@ const DESKTOP_NAV = [
   { href: '/', label: 'Início', icon: Home },
   { href: '/consulta/nova', label: 'Nova Consulta', icon: Sparkles },
   { href: '/tiragens', label: 'Tiragens', icon: Compass },
+  { href: '/arcano', label: 'Seu Arcano', icon: Star },
   { href: '/baralhos', label: 'Baralhos', icon: BookOpen },
   { href: '/historico', label: 'Histórico', icon: Clock },
   { href: '/favoritos', label: 'Favoritos', icon: Bookmark },
@@ -107,6 +109,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               Instalar
             </button>
           )}
+          <Link
+            href="/arcano"
+            className={cn(
+              'rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors',
+              isActive('/arcano')
+                ? 'bg-[#181E2E] text-[#60A5FA]'
+                : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+            )}
+          >
+            Arcano
+          </Link>
           <Link
             href="/tiragens"
             className={cn(

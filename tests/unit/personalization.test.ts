@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { SeededRandomProvider } from '@/lib/crypto-random';
 import {
   buildPersonalContext,
+  calculatePersonalArcana,
+  calculateYearArcana,
   getPersonalArcanaNumber,
   getZodiacInfo,
 } from '@/lib/personalization';
@@ -51,6 +53,38 @@ describe('Personalization helpers', () => {
     expect(arcana).not.toBeNull();
     expect(arcana!.number).toBeGreaterThanOrEqual(1);
     expect(arcana!.number).toBeLessThanOrEqual(22);
+  });
+
+  it('computes exact digit sum steps for 27/01/2007 (19 - O Sol) and year 2026 (20 - O Julgamento)', () => {
+    const personal = calculatePersonalArcana('2007-01-27');
+    expect(personal).not.toBeNull();
+    expect(personal!.number).toBe(19);
+    expect(personal!.cardId).toBe('tarot-19');
+    expect(personal!.steps).toEqual(['2 + 7 + 0 + 1 + 2 + 0 + 0 + 7 = 19']);
+    expect(personal!.soulArcana?.number).toBe(10);
+    expect(personal!.soulArcana?.cardId).toBe('tarot-10');
+
+    const year2026 = calculateYearArcana('2007-01-27', 2026);
+    expect(year2026).not.toBeNull();
+    expect(year2026!.number).toBe(20);
+    expect(year2026!.cardId).toBe('tarot-20');
+    expect(year2026!.steps).toEqual(['2 + 7 + 0 + 1 + 2 + 0 + 2 + 6 = 20']);
+  });
+
+  it('handles multi-step reduction (>22) and maps 22 to tarot-00', () => {
+    // 29/09/1999 => 2+9+0+9+1+9+9+9 = 48 => 4+8 = 12
+    const reduced = calculatePersonalArcana('1999-09-29');
+    expect(reduced?.steps).toEqual([
+      '2 + 9 + 0 + 9 + 1 + 9 + 9 + 9 = 48',
+      '4 + 8 = 12',
+    ]);
+    expect(reduced?.number).toBe(12);
+    expect(reduced?.cardId).toBe('tarot-12');
+
+    // 28/09/1903 => 2+8+0+9+1+9+0+3 = 32? Wait: 28/09/1930 => 2+8+0+9+1+9+3+0 = 32 => 5. For 22: 29/09/1902 => 2+9+0+9+1+9+0+2 = 32. 19/09/1903 => 1+9+0+9+1+9+0+3 = 32. 29/09/2000 => 2+9+0+9+2+0+0+0 = 22
+    const fool = calculatePersonalArcana('2000-09-29');
+    expect(fool?.number).toBe(22);
+    expect(fool?.cardId).toBe('tarot-00');
   });
 
   it('builds PersonalContext cleanly when name and/or birthDate are provided', () => {

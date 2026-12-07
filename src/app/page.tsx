@@ -7,6 +7,7 @@ import {
   Clock,
   Moon,
   Sparkles,
+  Star,
   Sun,
 } from 'lucide-react';
 import { TarotCardVisual } from '@/components/cards/TarotCardVisual';
@@ -33,7 +34,10 @@ import {
   getLocalDateString,
   getMoonPhase,
 } from '@/lib/lunar';
-import { getZodiacInfo } from '@/lib/personalization';
+import {
+  calculatePersonalArcana,
+  getZodiacInfo,
+} from '@/lib/personalization';
 import { readFlag, STORAGE_KEYS, writeFlag } from '@/lib/storage';
 import { THEME_LABELS, formatReadingDate } from '@/lib/utils';
 import {
@@ -135,6 +139,7 @@ export default function HomePage() {
   const localLongDate = formatLocalLongDate(now);
   const localClockLabel = formatLocalDateTime(now);
   const profileZodiac = getZodiacInfo(profile.birthDate);
+  const profileArcana = calculatePersonalArcana(profile.birthDate);
   const quickSpreads = catalogRepository.getSpreads().slice(0, 3);
   const dailyCard = dailyReading?.cards[0];
 
@@ -327,6 +332,34 @@ export default function HomePage() {
 
       {/* PWA Install Banner */}
       <InstallAppBanner />
+
+      {/* Seu Arcano & Arcano do Ano Shortcut */}
+      <section aria-label="Cálculo do Arcano Pessoal e do Ano">
+        <Link
+          href="/arcano"
+          className="group flex items-center justify-between gap-4 rounded-xl border border-[#1E293B] bg-[#111520] p-4 transition-colors hover:border-[#3B82F6]/60 hover:bg-[#181E2E]"
+        >
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#2563EB]/40 bg-[#181E2E] text-[#60A5FA]">
+              <Star className="h-5 w-5" strokeWidth={1.5} />
+            </div>
+            <div className="min-w-0">
+              <p className="font-display text-sm sm:text-base font-semibold text-[#F1F5F9] truncate">
+                Veja Seu Arcano &amp; Previsão de {now.getFullYear()}
+              </p>
+              <p className="text-xs text-[#94A3B8] truncate">
+                {profileArcana
+                  ? `Seu Arcano Pessoal: ${profileArcana.label} • Toque para ver seu ano`
+                  : 'Descubra seu Arcano Pessoal e do Ano somando sua data de nascimento'}
+              </p>
+            </div>
+          </div>
+          <ArrowRight
+            className="h-4 w-4 shrink-0 text-[#60A5FA] transition-transform group-hover:translate-x-0.5"
+            strokeWidth={1.5}
+          />
+        </Link>
+      </section>
 
       {/* 3 Quick Spreads (Hick's Law) */}
       <section aria-labelledby="tiragens-rapidas-title" className="space-y-4">
