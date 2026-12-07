@@ -24,6 +24,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { BirthDateInput } from '@/components/ui/birth-date-input';
+import { useFeedback } from '@/components/ui/feedback-provider';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { useHydrated } from '@/lib/hooks';
@@ -35,6 +36,7 @@ import type { UserProfile } from '@/types/domain';
 export default function PerfilPage() {
   const hydrated = useHydrated();
   const { isInstalled, canPromptInstall, promptInstall, openGuide } = usePwa();
+  const { notify } = useFeedback();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [profile, setProfile] = useState<UserProfile>(DEFAULT_PROFILE);
@@ -59,6 +61,7 @@ export default function PerfilPage() {
     });
     setProfile(saved);
     setProfileSaved(true);
+    notify('Preferências salvas localmente', 'success');
     window.setTimeout(() => setProfileSaved(false), 2200);
   };
 
@@ -78,6 +81,7 @@ export default function PerfilPage() {
       type: 'success',
       text: `Backup exportado com ${payload.readings.length} leitura(s).`,
     });
+    notify(`Backup exportado (${payload.readings.length} leitura(s))`, 'success');
   };
 
   const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -88,18 +92,21 @@ export default function PerfilPage() {
       const result = profileRepository.importBackup(raw);
       if (!result.ok) {
         setBackupMessage({ type: 'error', text: result.error });
+        notify(result.error, 'error');
       } else {
         setProfile(result.payload.profile);
         setBackupMessage({
           type: 'success',
           text: `Backup importado com sucesso (${result.payload.readings.length} leitura(s) restaurada(s)).`,
         });
+        notify('Backup importado com sucesso', 'success');
       }
     } catch {
       setBackupMessage({
         type: 'error',
         text: 'Arquivo de backup inválido. Seus dados atuais foram mantidos.',
       });
+      notify('Arquivo de backup inválido', 'error');
     } finally {
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
@@ -115,6 +122,7 @@ export default function PerfilPage() {
       type: 'success',
       text: 'Todos os dados locais deste navegador foram apagados.',
     });
+    notify('Dados locais apagados', 'info');
   };
 
   if (!hydrated) {

@@ -19,6 +19,7 @@ import { SpreadTable } from '@/components/readings/SpreadTable';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { useFeedback } from '@/components/ui/feedback-provider';
 import { Textarea } from '@/components/ui/textarea';
 import { useHydrated } from '@/lib/hooks';
 import { formatIsoDateBr } from '@/lib/lunar';
@@ -29,6 +30,7 @@ import type { Reading } from '@/types/domain';
 export default function ResultadoPage() {
   const params = useParams<{ id: string }>();
   const hydrated = useHydrated();
+  const { notify, tap } = useFeedback();
 
   const [reading, setReading] = useState<Reading | null>(null);
   const [activeIndex, setActiveIndex] = useState<number>(0);
@@ -50,7 +52,12 @@ export default function ResultadoPage() {
   const handleToggleFavorite = () => {
     if (!reading) return;
     const updated = favoriteRepository.toggleReadingFavorite(reading.id);
-    setIsFavorite(updated.readingIds.includes(reading.id));
+    const nowFav = updated.readingIds.includes(reading.id);
+    setIsFavorite(nowFav);
+    notify(
+      nowFav ? 'Leitura salva nos Favoritos' : 'Leitura removida dos Favoritos',
+      nowFav ? 'success' : 'info'
+    );
   };
 
   const handleSaveNotes = () => {
@@ -59,6 +66,7 @@ export default function ResultadoPage() {
     if (updated) {
       setReading(updated);
       setNotesSaved(true);
+      notify('Anotação salva neste dispositivo', 'success');
       window.setTimeout(() => setNotesSaved(false), 2000);
     }
   };
@@ -144,6 +152,7 @@ export default function ResultadoPage() {
         activeIndex={activeIndex}
         isCardViewActive={viewMode === 'card'}
         onSelectCard={(idx) => {
+          tap();
           setActiveIndex(idx);
           setViewMode('card');
         }}

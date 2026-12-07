@@ -18,6 +18,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { BirthDateInput } from '@/components/ui/birth-date-input';
+import { useFeedback } from '@/components/ui/feedback-provider';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Switch } from '@/components/ui/switch';
@@ -44,6 +45,7 @@ function NovaConsultaContent() {
   const searchParams = useSearchParams();
   const hydrated = useHydrated();
   const prefersReducedMotion = useReducedMotion();
+  const { notify, tap } = useFeedback();
 
   const decks = catalogRepository.getDecks();
   const spreads = catalogRepository.getSpreads();
@@ -100,9 +102,11 @@ function NovaConsultaContent() {
     setSpreadId(lastConfig.spreadId);
     setTheme(lastConfig.theme);
     setAllowReversed(lastConfig.allowReversed);
+    notify('Última configuração restaurada', 'info');
   };
 
   const handleProceedToDraw = () => {
+    tap();
     setSelectedIndices([]);
     setStep('draw');
 
@@ -221,7 +225,10 @@ function NovaConsultaContent() {
                     <button
                       key={s.id}
                       type="button"
-                      onClick={() => setSpreadId(s.id)}
+                      onClick={() => {
+                        tap();
+                        setSpreadId(s.id);
+                      }}
                       aria-pressed={active}
                       className={cn(
                         'flex w-full min-w-0 overflow-hidden items-center justify-between gap-3 rounded-xl border p-3.5 text-left transition-colors cursor-pointer',
@@ -262,7 +269,10 @@ function NovaConsultaContent() {
                       <button
                         key={t}
                         type="button"
-                        onClick={() => setTheme(t)}
+                        onClick={() => {
+                          tap();
+                          setTheme(t);
+                        }}
                         aria-pressed={active}
                         className={cn(
                           'rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors cursor-pointer',
@@ -297,7 +307,10 @@ function NovaConsultaContent() {
                     <button
                       key={suggestion}
                       type="button"
-                      onClick={() => setQuestion(suggestion)}
+                      onClick={() => {
+                        setQuestion(suggestion);
+                        notify('Pergunta aplicada', 'info');
+                      }}
                       className="max-w-full whitespace-normal text-left rounded-full border border-[#1E293B] bg-[#090B10] px-3 py-1 text-xs text-[#94A3B8] hover:border-[#60A5FA]/50 hover:text-[#F1F5F9] cursor-pointer"
                     >
                       {suggestion}

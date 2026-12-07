@@ -24,6 +24,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { BirthDateInput } from '@/components/ui/birth-date-input';
+import { useFeedback } from '@/components/ui/feedback-provider';
 import { Input } from '@/components/ui/input';
 import { useHydrated } from '@/lib/hooks';
 import {
@@ -50,6 +51,7 @@ import type { Reading, UserProfile } from '@/types/domain';
 
 export default function HomePage() {
   const hydrated = useHydrated();
+  const { notify } = useFeedback();
   const [profile, setProfile] = useState<UserProfile>({
     name: '',
     birthDate: '',
@@ -115,6 +117,7 @@ export default function HomePage() {
       }
     );
     setDailyReading(reading);
+    notify('Carta do Dia revelada e salva para hoje', 'success');
   };
 
   const handleSaveWelcomeName = (e: React.FormEvent) => {
@@ -127,6 +130,7 @@ export default function HomePage() {
     setProfile(saved);
     writeFlag(STORAGE_KEYS.WELCOME_DISMISSED, true);
     setWelcomeOpen(false);
+    notify('Boas-vindas salvas neste dispositivo', 'success');
   };
 
   const handleSkipWelcome = () => {

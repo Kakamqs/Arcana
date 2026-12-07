@@ -9,6 +9,7 @@ import { TarotCardVisual } from '@/components/cards/TarotCardVisual';
 import { DisclaimerFooter } from '@/components/layout/DisclaimerFooter';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { useFeedback } from '@/components/ui/feedback-provider';
 import { Input } from '@/components/ui/input';
 import { useHydrated } from '@/lib/hooks';
 import { catalogRepository, favoriteRepository } from '@/repositories/container';
@@ -17,6 +18,7 @@ import type { Card as OracleCard } from '@/types/domain';
 export default function BaralhoDetailPage() {
   const params = useParams<{ slug: string }>();
   const hydrated = useHydrated();
+  const { notify } = useFeedback();
   const [query, setQuery] = useState('');
   const [elementFilter, setElementFilter] = useState<string>('todos');
   const [selectedCard, setSelectedCard] = useState<OracleCard | null>(null);
@@ -57,6 +59,11 @@ export default function BaralhoDetailPage() {
   const handleToggleFavorite = (cardId: string) => {
     const updated = favoriteRepository.toggleCardFavorite(cardId);
     setFavoriteIds(updated.cardIds);
+    const nowFav = updated.cardIds.includes(cardId);
+    notify(
+      nowFav ? 'Carta salva nos Favoritos' : 'Carta removida dos Favoritos',
+      nowFav ? 'success' : 'info'
+    );
   };
 
   if (!deck) {

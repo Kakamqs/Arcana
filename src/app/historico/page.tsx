@@ -14,6 +14,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { useFeedback } from '@/components/ui/feedback-provider';
 import { Input } from '@/components/ui/input';
 import { useHydrated } from '@/lib/hooks';
 import { THEME_LABELS, formatReadingDate } from '@/lib/utils';
@@ -22,6 +23,7 @@ import type { Reading, ReadingTheme } from '@/types/domain';
 
 export default function HistoricoPage() {
   const hydrated = useHydrated();
+  const { notify } = useFeedback();
   const [readings, setReadings] = useState<Reading[]>([]);
   const [query, setQuery] = useState('');
   const [themeFilter, setThemeFilter] = useState<'todos' | ReadingTheme>('todos');
@@ -51,6 +53,7 @@ export default function HistoricoPage() {
     readingRepository.deleteById(deleteTargetId);
     setReadings(readingRepository.findAll());
     setDeleteTargetId(null);
+    notify('Leitura removida do histórico', 'info');
   };
 
   if (!hydrated) {

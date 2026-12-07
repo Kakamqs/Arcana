@@ -3,6 +3,7 @@ import { Cinzel, Inter } from 'next/font/google';
 import { MotionConfig } from 'framer-motion';
 import { AppShell } from '@/components/layout/AppShell';
 import { PwaProvider } from '@/components/pwa/PwaProvider';
+import { FeedbackProvider } from '@/components/ui/feedback-provider';
 import './globals.css';
 
 const cinzel = Cinzel({
@@ -56,9 +57,11 @@ export default function RootLayout({
     <html lang="pt-BR" className={`${cinzel.variable} ${inter.variable}`}>
       <body>
         <MotionConfig reducedMotion="user">
-          <PwaProvider>
-            <AppShell>{children}</AppShell>
-          </PwaProvider>
+          <FeedbackProvider>
+            <PwaProvider>
+              <AppShell>{children}</AppShell>
+            </PwaProvider>
+          </FeedbackProvider>
         </MotionConfig>
       </body>
     </html>

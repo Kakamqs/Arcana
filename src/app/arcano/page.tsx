@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { BirthDateInput } from '@/components/ui/birth-date-input';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { useFeedback } from '@/components/ui/feedback-provider';
 import { useHydrated } from '@/lib/hooks';
 import {
   calculateMonthlyArcanas,
@@ -28,6 +29,7 @@ import type { Card as OracleCard } from '@/types/domain';
 
 export default function ArcanoPessoalPage() {
   const hydrated = useHydrated();
+  const { notify, tap } = useFeedback();
   const now = new Date();
   const currentYear = now.getFullYear();
   const currentMonth = now.getMonth() + 1;
@@ -123,7 +125,13 @@ export default function ArcanoPessoalPage() {
   const monthBlocks = getCardReadingBlocks(activeMonthCard?.id);
 
   const handleToggleFavorite = (cardId: string) => {
-    setFavoriteIds(favoriteRepository.toggleCardFavorite(cardId).cardIds);
+    const updated = favoriteRepository.toggleCardFavorite(cardId);
+    setFavoriteIds(updated.cardIds);
+    const nowFav = updated.cardIds.includes(cardId);
+    notify(
+      nowFav ? 'Carta salva nos Favoritos' : 'Carta removida dos Favoritos',
+      nowFav ? 'success' : 'info'
+    );
   };
 
   if (!hydrated) {
@@ -176,7 +184,10 @@ export default function ArcanoPessoalPage() {
                 <button
                   key={y}
                   type="button"
-                  onClick={() => setTargetYear(y)}
+                  onClick={() => {
+                    tap();
+                    setTargetYear(y);
+                  }}
                   aria-pressed={targetYear === y}
                   className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
                     targetYear === y
@@ -483,7 +494,10 @@ export default function ArcanoPessoalPage() {
                       <button
                         key={m.month}
                         type="button"
-                        onClick={() => setSelectedMonth(m.month)}
+                        onClick={() => {
+                          tap();
+                          setSelectedMonth(m.month);
+                        }}
                         aria-pressed={active}
                         className={`rounded-xl border px-2.5 py-2 text-left transition-colors cursor-pointer ${
                           active

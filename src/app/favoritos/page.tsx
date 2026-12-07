@@ -9,6 +9,7 @@ import { DisclaimerFooter } from '@/components/layout/DisclaimerFooter';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { useFeedback } from '@/components/ui/feedback-provider';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useHydrated } from '@/lib/hooks';
 import { THEME_LABELS, formatReadingDate } from '@/lib/utils';
@@ -21,6 +22,7 @@ import type { Card as OracleCard, FavoritesData, Reading } from '@/types/domain'
 
 export default function FavoritosPage() {
   const hydrated = useHydrated();
+  const { notify } = useFeedback();
   const [favorites, setFavorites] = useState<FavoritesData>({
     readingIds: [],
     cardIds: [],
@@ -42,7 +44,13 @@ export default function FavoritosPage() {
     .filter((c): c is OracleCard => Boolean(c));
 
   const handleToggleCardFavorite = (cardId: string) => {
-    setFavorites(favoriteRepository.toggleCardFavorite(cardId));
+    const updated = favoriteRepository.toggleCardFavorite(cardId);
+    setFavorites(updated);
+    const nowFav = updated.cardIds.includes(cardId);
+    notify(
+      nowFav ? 'Carta salva nos Favoritos' : 'Carta removida dos Favoritos',
+      nowFav ? 'success' : 'info'
+    );
   };
 
   if (!hydrated) {
