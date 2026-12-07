@@ -187,6 +187,81 @@ export function calculateYearArcana(
   return reduceDigitsWithSteps(digits);
 }
 
+export interface MonthlyArcanaItem {
+  month: number; // 1..12
+  monthName: string;
+  number: number; // 1..22
+  cardId: string;
+  label: string;
+}
+
+const MONTH_NAMES = [
+  'Janeiro',
+  'Fevereiro',
+  'Março',
+  'Abril',
+  'Maio',
+  'Junho',
+  'Julho',
+  'Agosto',
+  'Setembro',
+  'Outubro',
+  'Novembro',
+  'Dezembro',
+];
+
+export function calculateUniversalYearArcana(
+  targetYear: number = new Date().getFullYear()
+): ArcanaCalculationResult | null {
+  if (!Number.isInteger(targetYear) || targetYear < 1900 || targetYear > 2200) {
+    return null;
+  }
+  return reduceDigitsWithSteps(String(targetYear));
+}
+
+export function calculateYearChallengeArcana(
+  birthDate?: string,
+  targetYear: number = new Date().getFullYear()
+): { number: number; cardId: string; label: string } | null {
+  const personal = calculatePersonalArcana(birthDate);
+  const annual = calculateYearArcana(birthDate, targetYear);
+  if (!personal || !annual) return null;
+
+  let diff = Math.abs(annual.number - personal.number);
+  if (diff === 0) diff = 22;
+
+  return {
+    number: diff,
+    cardId: arcanaNumberToCardId(diff),
+    label: MAJOR_ARCANA_NAMES[diff] ?? `Arcano ${diff}`,
+  };
+}
+
+export function calculateMonthlyArcanas(
+  birthDate?: string,
+  targetYear: number = new Date().getFullYear()
+): MonthlyArcanaItem[] {
+  const annual = calculateYearArcana(birthDate, targetYear);
+  if (!annual) return [];
+
+  return MONTH_NAMES.map((monthName, idx) => {
+    const month = idx + 1;
+    let sum = annual.number + month;
+    while (sum > 22) {
+      sum = String(sum)
+        .split('')
+        .reduce((acc, ch) => acc + Number(ch), 0);
+    }
+    return {
+      month,
+      monthName,
+      number: sum,
+      cardId: arcanaNumberToCardId(sum),
+      label: MAJOR_ARCANA_NAMES[sum] ?? `Arcano ${sum}`,
+    };
+  });
+}
+
 export function getPersonalArcanaNumber(birthDate?: string): PersonalArcanaInfo | null {
   const result = calculatePersonalArcana(birthDate);
   if (!result) return null;

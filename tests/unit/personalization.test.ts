@@ -2,8 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { SeededRandomProvider } from '@/lib/crypto-random';
 import {
   buildPersonalContext,
+  calculateMonthlyArcanas,
   calculatePersonalArcana,
+  calculateUniversalYearArcana,
   calculateYearArcana,
+  calculateYearChallengeArcana,
   getPersonalArcanaNumber,
   getZodiacInfo,
 } from '@/lib/personalization';
@@ -85,6 +88,23 @@ describe('Personalization helpers', () => {
     const fool = calculatePersonalArcana('2000-09-29');
     expect(fool?.number).toBe(22);
     expect(fool?.cardId).toBe('tarot-00');
+  });
+
+  it('computes universal year, growth challenge, and 12 monthly arcanas', () => {
+    const univ = calculateUniversalYearArcana(2026);
+    expect(univ?.number).toBe(10);
+    expect(univ?.cardId).toBe('tarot-10');
+
+    const challenge = calculateYearChallengeArcana('2007-01-27', 2026);
+    expect(challenge?.number).toBe(1); // |20 - 19| = 1
+    expect(challenge?.cardId).toBe('tarot-01');
+
+    const months = calculateMonthlyArcanas('2007-01-27', 2026);
+    expect(months).toHaveLength(12);
+    expect(months[0].monthName).toBe('Janeiro');
+    expect(months[0].number).toBe(21); // 20 + 1 = 21
+    expect(months[2].number).toBe(5); // 20 + 3 = 23 -> 2 + 3 = 5
+    expect(months.every((m) => m.number >= 1 && m.number <= 22)).toBe(true);
   });
 
   it('builds PersonalContext cleanly when name and/or birthDate are provided', () => {

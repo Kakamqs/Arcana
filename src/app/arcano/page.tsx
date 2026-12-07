@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Calendar, Sparkles, Star, Sun } from 'lucide-react';
+import { Calendar, Compass, Moon, Sparkles, Star, Sun } from 'lucide-react';
 import { CardDetailModal } from '@/components/cards/CardDetailModal';
 import { TarotCardVisual } from '@/components/cards/TarotCardVisual';
 import { DisclaimerFooter } from '@/components/layout/DisclaimerFooter';
@@ -12,16 +12,25 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useHydrated } from '@/lib/hooks';
 import {
+  calculateMonthlyArcanas,
   calculatePersonalArcana,
+  calculateUniversalYearArcana,
   calculateYearArcana,
+  calculateYearChallengeArcana,
   getZodiacInfo,
 } from '@/lib/personalization';
-import { catalogRepository, favoriteRepository, profileRepository } from '@/repositories/container';
+import {
+  catalogRepository,
+  favoriteRepository,
+  profileRepository,
+} from '@/repositories/container';
 import type { Card as OracleCard } from '@/types/domain';
 
 export default function ArcanoPessoalPage() {
   const hydrated = useHydrated();
-  const currentYear = new Date().getFullYear();
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  const currentMonth = now.getMonth() + 1;
   const yearOptions = [
     currentYear - 1,
     currentYear,
@@ -31,6 +40,7 @@ export default function ArcanoPessoalPage() {
 
   const [birthDate, setBirthDate] = useState<string>('');
   const [targetYear, setTargetYear] = useState<number>(currentYear);
+  const [selectedMonth, setSelectedMonth] = useState<number>(currentMonth);
   const [selectedCard, setSelectedCard] = useState<OracleCard | null>(null);
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
 
@@ -51,13 +61,40 @@ export default function ArcanoPessoalPage() {
     () => calculateYearArcana(birthDate, targetYear),
     [birthDate, targetYear]
   );
+  const universalYearResult = useMemo(
+    () => calculateUniversalYearArcana(targetYear),
+    [targetYear]
+  );
+  const challengeResult = useMemo(
+    () => calculateYearChallengeArcana(birthDate, targetYear),
+    [birthDate, targetYear]
+  );
+  const monthlyList = useMemo(
+    () => calculateMonthlyArcanas(birthDate, targetYear),
+    [birthDate, targetYear]
+  );
   const zodiac = useMemo(() => getZodiacInfo(birthDate), [birthDate]);
 
   const personalCard = personalResult
     ? catalogRepository.getCardById(personalResult.cardId)
     : undefined;
+  const soulCard = personalResult?.soulArcana
+    ? catalogRepository.getCardById(personalResult.soulArcana.cardId)
+    : undefined;
   const yearCard = yearResult
     ? catalogRepository.getCardById(yearResult.cardId)
+    : undefined;
+  const universalCard = universalYearResult
+    ? catalogRepository.getCardById(universalYearResult.cardId)
+    : undefined;
+  const challengeCard = challengeResult
+    ? catalogRepository.getCardById(challengeResult.cardId)
+    : undefined;
+
+  const activeMonthItem =
+    monthlyList.find((m) => m.month === selectedMonth) ?? monthlyList[0];
+  const activeMonthCard = activeMonthItem
+    ? catalogRepository.getCardById(activeMonthItem.cardId)
     : undefined;
 
   const interpretations = catalogRepository.getInterpretationsByDeck('tarot-classico');
@@ -81,6 +118,9 @@ export default function ArcanoPessoalPage() {
 
   const personalBlocks = getCardReadingBlocks(personalCard?.id);
   const yearBlocks = getCardReadingBlocks(yearCard?.id);
+  const universalBlocks = getCardReadingBlocks(universalCard?.id);
+  const challengeBlocks = getCardReadingBlocks(challengeCard?.id);
+  const monthBlocks = getCardReadingBlocks(activeMonthCard?.id);
 
   const handleToggleFavorite = (cardId: string) => {
     setFavoriteIds(favoriteRepository.toggleCardFavorite(cardId).cardIds);
@@ -100,13 +140,13 @@ export default function ArcanoPessoalPage() {
       <header className="space-y-2">
         <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#60A5FA]">
           <Star className="h-4 w-4" strokeWidth={1.5} />
-          <span>Numerologia do Tarot</span>
+          <span>Ciclos &amp; Regências</span>
         </div>
         <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#F1F5F9]">
-          Veja Seu Arcano &amp; Arcano do Ano
+          Veja Seu Arcano &amp; Previsões do Ano
         </h1>
         <p className="reading-prose text-sm text-[#94A3B8]">
-          Descubra qual Arcano Maior rege sua personalidade e qual energia guia o seu ano pela soma tradicional dos dígitos da sua data de nascimento (ex.: 27/01/2007 → 2+7+0+1+2+0+0+7 = 19).
+          Descubra o Arcano Maior que acompanha a sua essência, a regência do seu ano, o desafio de crescimento e o mapa mês a mês do seu ciclo.
         </p>
       </header>
 
@@ -129,7 +169,7 @@ export default function ArcanoPessoalPage() {
 
           <div className="min-w-0 max-w-full space-y-2">
             <span className="block text-sm font-medium text-[#F1F5F9]">
-              Ano para previsão (Arcano do Ano)
+              Ano da previsão
             </span>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Selecionar ano">
               {yearOptions.map((y) => (
@@ -157,10 +197,10 @@ export default function ArcanoPessoalPage() {
           <CardContent className="p-8 text-center space-y-3">
             <Calendar className="mx-auto h-8 w-8 text-[#60A5FA]" strokeWidth={1.5} />
             <p className="font-display text-lg text-[#F1F5F9]">
-              Digite uma data de nascimento válida
+              Informe sua data de nascimento
             </p>
             <p className="text-sm text-[#94A3B8] max-w-md mx-auto">
-              Informe os 8 dígitos no formato DD/MM/AAAA (por exemplo, 27/01/2007) para calcular a soma passo a passo e revelar suas cartas.
+              Digite sua data no formato DD/MM/AAAA para revelar seu Arcano Pessoal, a previsão anual, o desafio do ciclo e os 12 meses de {targetYear}.
             </p>
           </CardContent>
         </Card>
@@ -193,7 +233,7 @@ export default function ArcanoPessoalPage() {
                   />
                 </div>
 
-                <div className="flex-1 min-w-0 space-y-3">
+                <div className="flex-1 min-w-0 space-y-3.5">
                   <div>
                     <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#F1F5F9]">
                       {personalResult.label}
@@ -201,27 +241,6 @@ export default function ArcanoPessoalPage() {
                     <p className="text-xs text-[#60A5FA] mt-0.5">
                       {personalCard.archetype}
                     </p>
-                  </div>
-
-                  {/* Sum Breakdown */}
-                  <div className="rounded-xl border border-[#1E293B] bg-[#090B10] p-3.5 space-y-1">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
-                      Cálculo da sua data
-                    </p>
-                    {personalResult.steps.map((step) => (
-                      <p key={step} className="font-mono text-xs sm:text-sm text-[#93C5FD] break-words">
-                        {step}
-                      </p>
-                    ))}
-                    {personalResult.soulArcana && (
-                      <p className="text-xs text-[#94A3B8] pt-1">
-                        <strong className="text-[#F1F5F9]">Arcano da Alma:</strong>{' '}
-                        {personalResult.soulArcana.step} →{' '}
-                        <span className="text-[#60A5FA]">
-                          {personalResult.soulArcana.label}
-                        </span>
-                      </p>
-                    )}
                   </div>
 
                   <p className="reading-prose text-sm sm:text-base text-[#F1F5F9]">
@@ -232,6 +251,30 @@ export default function ArcanoPessoalPage() {
                     <p className="reading-prose text-sm text-[#94A3B8]">
                       {personalBlocks.geral.meaning}
                     </p>
+                  )}
+
+                  {personalResult.soulArcana && soulCard && (
+                    <div className="rounded-xl border border-[#1E293B] bg-[#090B10] p-3.5 flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#60A5FA]">
+                          Arcano da Alma Complementar
+                        </p>
+                        <p className="font-display text-sm font-semibold text-[#F1F5F9] mt-0.5">
+                          {personalResult.soulArcana.label}
+                        </p>
+                        <p className="text-xs text-[#94A3B8] mt-0.5">
+                          {soulCard.summary}
+                        </p>
+                      </div>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => setSelectedCard(soulCard)}
+                        className="shrink-0"
+                      >
+                        Ver carta
+                      </Button>
+                    </div>
                   )}
 
                   <div className="flex flex-wrap gap-1.5">
@@ -255,7 +298,7 @@ export default function ArcanoPessoalPage() {
                   Seu Arcano de {targetYear}
                 </Badge>
                 <span className="text-xs text-[#94A3B8]">
-                  Tendência e lição central do ano
+                  Tendência e lição central do seu ano pessoal
                 </span>
               </div>
 
@@ -277,20 +320,8 @@ export default function ArcanoPessoalPage() {
                       {yearResult.label}
                     </h2>
                     <p className="text-xs text-[#60A5FA] mt-0.5">
-                      Regência anual para {targetYear}
+                      {yearCard.archetype} • Regência anual para {targetYear}
                     </p>
-                  </div>
-
-                  {/* Year Sum Breakdown */}
-                  <div className="rounded-xl border border-[#1E293B] bg-[#090B10] p-3.5 space-y-1">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
-                      Cálculo de {targetYear} (Dia + Mês + {targetYear})
-                    </p>
-                    {yearResult.steps.map((step) => (
-                      <p key={step} className="font-mono text-xs sm:text-sm text-[#93C5FD] break-words">
-                        {step}
-                      </p>
-                    ))}
                   </div>
 
                   {yearBlocks && (
@@ -298,7 +329,7 @@ export default function ArcanoPessoalPage() {
                       {yearBlocks.geral && (
                         <div className="rounded-xl border border-[#1E293B] bg-[#090B10] p-3.5 space-y-1">
                           <h3 className="text-xs font-semibold uppercase tracking-wider text-[#60A5FA]">
-                            Como será o ano (Geral)
+                            Clima Geral
                           </h3>
                           <p className="text-[#F1F5F9]/90 leading-relaxed">
                             {yearBlocks.geral.meaning}
@@ -348,19 +379,171 @@ export default function ArcanoPessoalPage() {
                       </p>
                     </div>
                   )}
-
-                  <div className="pt-1">
-                    <Button asChild>
-                      <Link href="/consulta/nova">
-                        <Sparkles className="h-4 w-4" strokeWidth={1.5} />
-                        Aprofundar com uma tiragem de cartas
-                      </Link>
-                    </Button>
-                  </div>
                 </div>
               </div>
             </CardContent>
           </Card>
+
+          {/* 3. Clima Coletivo & Desafio do Ano */}
+          {universalYearResult && universalCard && challengeResult && challengeCard && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <Card>
+                <CardContent className="p-5 space-y-4">
+                  <Badge variant="secondary">
+                    <Compass className="h-3 w-3" strokeWidth={1.5} />
+                    Ano Universal {targetYear}
+                  </Badge>
+                  <div className="flex items-start gap-4">
+                    <div className="shrink-0">
+                      <TarotCardVisual
+                        name={universalCard.name}
+                        numeral={universalCard.numeral}
+                        symbolKey={universalCard.symbolKey}
+                        imageUrl={universalCard.imageUrl}
+                        size="sm"
+                        showCaption={false}
+                        onClick={() => setSelectedCard(universalCard)}
+                      />
+                    </div>
+                    <div className="min-w-0 space-y-1.5">
+                      <h3 className="font-display text-base font-semibold text-[#F1F5F9]">
+                        {universalYearResult.label}
+                      </h3>
+                      <p className="text-xs text-[#60A5FA]">
+                        Energia coletiva do ano
+                      </p>
+                      <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
+                        {universalBlocks?.geral?.meaning ?? universalCard.summary}
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardContent className="p-5 space-y-4">
+                  <Badge variant="secondary">
+                    <Moon className="h-3 w-3" strokeWidth={1.5} />
+                    Desafio de Crescimento ({targetYear})
+                  </Badge>
+                  <div className="flex items-start gap-4">
+                    <div className="shrink-0">
+                      <TarotCardVisual
+                        name={challengeCard.name}
+                        numeral={challengeCard.numeral}
+                        symbolKey={challengeCard.symbolKey}
+                        imageUrl={challengeCard.imageUrl}
+                        size="sm"
+                        showCaption={false}
+                        onClick={() => setSelectedCard(challengeCard)}
+                      />
+                    </div>
+                    <div className="min-w-0 space-y-1.5">
+                      <h3 className="font-display text-base font-semibold text-[#F1F5F9]">
+                        {challengeResult.label}
+                      </h3>
+                      <p className="text-xs text-[#60A5FA]">
+                        O ponto de amadurecimento deste ciclo
+                      </p>
+                      <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
+                        {challengeBlocks?.geral?.advice ?? challengeCard.summary}
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {/* 4. Mapa dos 12 Meses (Mês Pessoal) */}
+          {monthlyList.length === 12 && activeMonthItem && activeMonthCard && (
+            <Card className="border-[#2563EB]/35">
+              <CardContent className="p-5 sm:p-7 space-y-5">
+                <div className="space-y-1">
+                  <Badge variant="default">
+                    <Calendar className="h-3 w-3" strokeWidth={1.5} />
+                    Previsão Mês a Mês ({targetYear})
+                  </Badge>
+                  <h2 className="font-display text-xl font-semibold text-[#F1F5F9]">
+                    Energia de Cada Mês do Seu Ano
+                  </h2>
+                  <p className="text-xs text-[#94A3B8]">
+                    Selecione um mês para ver o Arcano regente e o foco recomendado.
+                  </p>
+                </div>
+
+                <div
+                  className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2"
+                  role="group"
+                  aria-label="Selecionar mês"
+                >
+                  {monthlyList.map((m) => {
+                    const active = m.month === activeMonthItem.month;
+                    return (
+                      <button
+                        key={m.month}
+                        type="button"
+                        onClick={() => setSelectedMonth(m.month)}
+                        aria-pressed={active}
+                        className={`rounded-xl border px-2.5 py-2 text-left transition-colors cursor-pointer ${
+                          active
+                            ? 'border-[#3B82F6] bg-[#3B82F6]/20 text-[#F1F5F9]'
+                            : 'border-[#1E293B] bg-[#090B10] text-[#94A3B8] hover:text-[#F1F5F9]'
+                        }`}
+                      >
+                        <p className="text-[11px] font-semibold text-[#60A5FA]">
+                          {m.monthName.slice(0, 3)}
+                        </p>
+                        <p className="text-xs font-medium truncate">
+                          {m.label.split(' — ')[1] ?? m.label}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start rounded-xl border border-[#1E293B] bg-[#090B10] p-4 sm:p-5">
+                  <div className="shrink-0">
+                    <TarotCardVisual
+                      name={activeMonthCard.name}
+                      numeral={activeMonthCard.numeral}
+                      symbolKey={activeMonthCard.symbolKey}
+                      imageUrl={activeMonthCard.imageUrl}
+                      size="sm"
+                      onClick={() => setSelectedCard(activeMonthCard)}
+                    />
+                  </div>
+                  <div className="flex-1 min-w-0 space-y-2.5">
+                    <div>
+                      <p className="text-xs font-medium uppercase tracking-wider text-[#60A5FA]">
+                        {activeMonthItem.monthName} de {targetYear}
+                      </p>
+                      <h3 className="font-display text-lg sm:text-xl font-semibold text-[#F1F5F9]">
+                        {activeMonthItem.label}
+                      </h3>
+                    </div>
+                    <p className="reading-prose text-sm text-[#F1F5F9]/90">
+                      {monthBlocks?.geral?.meaning ?? activeMonthCard.summary}
+                    </p>
+                    {monthBlocks?.geral?.advice && (
+                      <p className="text-xs text-[#93C5FD]">
+                        Conselho do mês: {monthBlocks.geral.advice}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex justify-end pt-1">
+                  <Button asChild>
+                    <Link href="/consulta/nova">
+                      <Sparkles className="h-4 w-4" strokeWidth={1.5} />
+                      Aprofundar com uma tiragem de cartas
+                    </Link>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
         </div>
       )}
 
