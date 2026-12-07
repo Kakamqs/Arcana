@@ -94,7 +94,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Mobile Top Header */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#1E293B]/80 bg-[#090B10]/90 px-4 py-3 backdrop-blur-md md:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#1E293B]/80 bg-[#090B10]/95 px-4 pt-safe pb-3 backdrop-blur-md md:hidden">
         <Link href="/">
           <ArcanaLogo size="sm" />
         </Link>
