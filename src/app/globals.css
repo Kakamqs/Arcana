@@ -62,6 +62,16 @@
     max-width: 100%;
     box-sizing: border-box;
   }
+
+  button[aria-pressed]:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button[aria-pressed]:active:not(:disabled) {
+      transform: none;
+    }
+  }
 }
 
 /* Subtle obsidian constellation backdrop */

@@ -303,19 +303,28 @@ function NovaConsultaContent() {
                   maxLength={240}
                 />
                 <div className="flex flex-wrap gap-1.5 pt-1">
-                  {QUESTION_SUGGESTIONS.map((suggestion) => (
-                    <button
-                      key={suggestion}
-                      type="button"
-                      onClick={() => {
-                        setQuestion(suggestion);
-                        notify('Pergunta aplicada', 'info');
-                      }}
-                      className="max-w-full whitespace-normal text-left rounded-full border border-[#1E293B] bg-[#090B10] px-3 py-1 text-xs text-[#94A3B8] hover:border-[#60A5FA]/50 hover:text-[#F1F5F9] cursor-pointer"
-                    >
-                      {suggestion}
-                    </button>
-                  ))}
+                  {QUESTION_SUGGESTIONS.map((suggestion) => {
+                    const active = question === suggestion;
+                    return (
+                      <button
+                        key={suggestion}
+                        type="button"
+                        onClick={() => {
+                          tap();
+                          setQuestion(suggestion);
+                        }}
+                        aria-pressed={active}
+                        className={cn(
+                          'max-w-full whitespace-normal text-left rounded-full border px-3 py-1 text-xs transition-all duration-100 active:scale-[0.98] cursor-pointer',
+                          active
+                            ? 'border-[#3B82F6] bg-[#3B82F6]/20 text-[#F1F5F9]'
+                            : 'border-[#1E293B] bg-[#090B10] text-[#94A3B8] hover:border-[#60A5FA]/50 hover:text-[#F1F5F9]'
+                        )}
+                      >
+                        {suggestion}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 

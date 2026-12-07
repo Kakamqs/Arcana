@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import { Calendar, Compass, Moon, Sparkles, Star, Sun } from 'lucide-react';
 import { CardDetailModal } from '@/components/cards/CardDetailModal';
 import { TarotCardVisual } from '@/components/cards/TarotCardVisual';
@@ -176,9 +177,14 @@ export default function ArcanoPessoalPage() {
           </div>
 
           <div className="min-w-0 max-w-full space-y-2">
-            <span className="block text-sm font-medium text-[#F1F5F9]">
-              Ano da previsão
-            </span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="block text-sm font-medium text-[#F1F5F9]">
+                Ano da previsão
+              </span>
+              <span className="text-xs font-medium text-[#60A5FA]" aria-live="polite">
+                Exibindo {targetYear}
+              </span>
+            </div>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Selecionar ano">
               {yearOptions.map((y) => (
                 <button
@@ -189,10 +195,10 @@ export default function ArcanoPessoalPage() {
                     setTargetYear(y);
                   }}
                   aria-pressed={targetYear === y}
-                  className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
+                  className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition-all duration-100 active:scale-95 cursor-pointer ${
                     targetYear === y
-                      ? 'border-[#3B82F6] bg-[#3B82F6]/20 text-[#93C5FD]'
-                      : 'border-[#1E293B] bg-[#090B10] text-[#94A3B8] hover:text-[#F1F5F9]'
+                      ? 'border-[#3B82F6] bg-[#3B82F6]/25 text-[#F1F5F9] shadow-[0_0_16px_rgba(59,130,246,0.35)]'
+                      : 'border-[#1E293B] bg-[#090B10] text-[#94A3B8] hover:border-[#3B82F6]/50 hover:text-[#F1F5F9]'
                   }`}
                 >
                   {y}
@@ -301,6 +307,12 @@ export default function ArcanoPessoalPage() {
           </Card>
 
           {/* 2. Arcano do Ano */}
+          <motion.div
+            key={`year-${targetYear}`}
+            initial={{ opacity: 0.45, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
+          >
           <Card className="border-[#2563EB]/40">
             <CardContent className="p-5 sm:p-7 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -394,6 +406,7 @@ export default function ArcanoPessoalPage() {
               </div>
             </CardContent>
           </Card>
+          </motion.div>
 
           {/* 3. Clima Coletivo & Desafio do Ano */}
           {universalYearResult && universalCard && challengeResult && challengeCard && (
@@ -499,10 +512,10 @@ export default function ArcanoPessoalPage() {
                           setSelectedMonth(m.month);
                         }}
                         aria-pressed={active}
-                        className={`rounded-xl border px-2.5 py-2 text-left transition-colors cursor-pointer ${
+                        className={`rounded-xl border px-2.5 py-2 text-left transition-all duration-100 active:scale-95 cursor-pointer ${
                           active
-                            ? 'border-[#3B82F6] bg-[#3B82F6]/20 text-[#F1F5F9]'
-                            : 'border-[#1E293B] bg-[#090B10] text-[#94A3B8] hover:text-[#F1F5F9]'
+                            ? 'border-[#3B82F6] bg-[#3B82F6]/25 text-[#F1F5F9] shadow-[0_0_14px_rgba(59,130,246,0.3)]'
+                            : 'border-[#1E293B] bg-[#090B10] text-[#94A3B8] hover:border-[#3B82F6]/50 hover:text-[#F1F5F9]'
                         }`}
                       >
                         <p className="text-[11px] font-semibold text-[#60A5FA]">
@@ -516,7 +529,13 @@ export default function ArcanoPessoalPage() {
                   })}
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start rounded-xl border border-[#1E293B] bg-[#090B10] p-4 sm:p-5">
+                <motion.div
+                  key={`month-${targetYear}-${activeMonthItem.month}`}
+                  initial={{ opacity: 0.45, y: 5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.18 }}
+                  className="flex flex-col sm:flex-row gap-5 items-center sm:items-start rounded-xl border border-[#1E293B] bg-[#090B10] p-4 sm:p-5"
+                >
                   <div className="shrink-0">
                     <TarotCardVisual
                       name={activeMonthCard.name}
@@ -545,7 +564,7 @@ export default function ArcanoPessoalPage() {
                       </p>
                     )}
                   </div>
-                </div>
+                </motion.div>
 
                 <div className="flex justify-end pt-1">
                   <Button asChild>
