@@ -22,9 +22,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { BirthDateInput } from '@/components/ui/birth-date-input';
 import { Input } from '@/components/ui/input';
 import { useHydrated } from '@/lib/hooks';
 import {
+  formatIsoDateBr,
   formatLocalDateTime,
   formatLocalLongDate,
   getGreeting,
@@ -170,13 +172,12 @@ export default function HomePage() {
             </div>
             <div className="min-w-0 max-w-full space-y-1.5">
               <label htmlFor="welcome-birthdate" className="block break-words text-xs font-medium text-[#94A3B8]">
-                Data de nascimento (opcional — personaliza suas tiragens)
+                Data de nascimento (opcional — DD/MM/AAAA)
               </label>
-              <Input
+              <BirthDateInput
                 id="welcome-birthdate"
-                type="date"
                 value={birthDateDraft}
-                onChange={(e) => setBirthDateDraft(e.target.value)}
+                onChange={setBirthDateDraft}
               />
             </div>
             <div className="flex items-center justify-end gap-2">
@@ -253,7 +254,7 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
                   <Badge variant="default">
                     <Sun className="h-3 w-3" strokeWidth={1.5} />
-                    Carta do Dia • {dailyReading?.dailyDate ?? getLocalDateString(now)}
+                    Carta do Dia • {formatIsoDateBr(dailyReading?.dailyDate ?? getLocalDateString(now))}
                   </Badge>
                   {(dailyReading?.consultantName || profile.name) && (
                     <Badge variant="secondary">

@@ -23,6 +23,13 @@ export function getLocalDateString(date: Date = new Date()): string {
   return `${year}-${month}-${day}`;
 }
 
+export function formatIsoDateBr(isoDate?: string): string {
+  if (!isoDate) return '';
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate.trim());
+  if (!match) return isoDate;
+  return `${match[3]}/${match[2]}/${match[1]}`;
+}
+
 export function formatLocalDateTime(date: Date = new Date()): string {
   const d = new Intl.DateTimeFormat('pt-BR', {
     day: '2-digit',

@@ -17,6 +17,7 @@ import { DisclaimerFooter } from '@/components/layout/DisclaimerFooter';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { BirthDateInput } from '@/components/ui/birth-date-input';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Switch } from '@/components/ui/switch';
@@ -327,13 +328,12 @@ function NovaConsultaContent() {
                     htmlFor="consultant-birthdate"
                     className="block break-words text-xs font-medium text-[#94A3B8]"
                   >
-                    Data de nascimento (opcional)
+                    Data de nascimento (DD/MM/AAAA)
                   </label>
-                  <Input
+                  <BirthDateInput
                     id="consultant-birthdate"
-                    type="date"
                     value={consultantBirthDate}
-                    onChange={(e) => setConsultantBirthDate(e.target.value)}
+                    onChange={setConsultantBirthDate}
                   />
                 </div>
               </div>

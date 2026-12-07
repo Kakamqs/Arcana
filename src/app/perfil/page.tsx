@@ -23,6 +23,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { BirthDateInput } from '@/components/ui/birth-date-input';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { useHydrated } from '@/lib/hooks';
@@ -156,13 +157,12 @@ export default function PerfilPage() {
 
             <div className="min-w-0 max-w-full space-y-2">
               <label htmlFor="profile-birthdate" className="block break-words text-sm font-medium text-[#F1F5F9]">
-                Data de nascimento (opcional — personaliza a síntese das tiragens)
+                Data de nascimento (opcional — DD/MM/AAAA)
               </label>
-              <Input
+              <BirthDateInput
                 id="profile-birthdate"
-                type="date"
                 value={profile.birthDate ?? ''}
-                onChange={(e) => setProfile({ ...profile, birthDate: e.target.value })}
+                onChange={(val) => setProfile({ ...profile, birthDate: val })}
               />
               {(() => {
                 const zodiac = getZodiacInfo(profile.birthDate);

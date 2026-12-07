@@ -21,6 +21,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { useHydrated } from '@/lib/hooks';
+import { formatIsoDateBr } from '@/lib/lunar';
 import { THEME_LABELS, formatReadingDate } from '@/lib/utils';
 import { favoriteRepository, readingRepository, catalogRepository } from '@/repositories/container';
 import type { Reading } from '@/types/domain';
@@ -102,7 +103,7 @@ export default function ResultadoPage() {
             </Badge>
             <Badge variant="secondary">{THEME_LABELS[reading.theme]}</Badge>
             {reading.dailyDate && (
-              <Badge variant="secondary">Carta do Dia • {reading.dailyDate}</Badge>
+              <Badge variant="secondary">Carta do Dia • {formatIsoDateBr(reading.dailyDate)}</Badge>
             )}
             {(reading.consultantName || reading.consultantSign) && (
               <Badge variant="secondary">
