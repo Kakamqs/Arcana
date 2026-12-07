@@ -166,7 +166,7 @@ export default function ResultadoPage() {
             onClick={() => setViewMode('synthesis')}
           >
             <Sparkles className="h-3.5 w-3.5" strokeWidth={1.5} />
-            Síntese Final
+            Síntese &amp; Contrastes
           </Button>
         </div>
 
@@ -296,7 +296,7 @@ export default function ResultadoPage() {
             {reading.combinations.length > 0 && (
               <div className="space-y-2.5 pt-2 border-t border-[#1E293B]">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-[#60A5FA]">
-                  Combinações Encontradas
+                  Contrastes &amp; Combinações da Mesa
                 </h3>
                 <ul className="space-y-2">
                   {reading.combinations.map((combo) => (

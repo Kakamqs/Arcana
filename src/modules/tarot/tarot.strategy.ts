@@ -1,10 +1,14 @@
 import type { PersonalContext } from '@/lib/personalization';
 import type {
-  DeckInterpretationStrategy,
   CardInterpretationInput,
+  DeckInterpretationStrategy,
   EditorialContext,
   InterpretationResult,
 } from '@/modules/strategy.interface';
+import {
+  analyzeSpreadDynamics,
+  buildPositionContextNote,
+} from '@/modules/tarot/tarot-dynamics';
 import type {
   CardCombination,
   CardInterpretation,
@@ -109,18 +113,21 @@ export class TarotInterpretationStrategy implements DeckInterpretationStrategy {
         positionRole: position.role,
         isReversed,
         renderedMeaning: entry?.meaning ?? card.summary,
-        renderedPositionNote: `Na posição "${position.label}", ${card.name}${
-          isReversed ? ' (Invertida)' : ''
-        } dialoga diretamente com: ${position.description.toLowerCase()}`,
+        renderedPositionNote: buildPositionContextNote(card, position, isReversed),
         renderedAdvice:
           entry?.advice ??
           'Observe o símbolo central desta carta com calma antes de agir.',
       };
     });
 
-    const combinations = findMatchingCombinations(
+    const curatedCombinations = findMatchingCombinations(
       inputs.map((i) => i.card.id),
       editorialData.combinations
+    );
+
+    const dynamics = analyzeSpreadDynamics(inputs);
+    const combinations = Array.from(
+      new Set([...curatedCombinations, ...dynamics.contrastNotes])
     );
 
     const elementCounts = new Map<string, number>();
@@ -147,17 +154,12 @@ export class TarotInterpretationStrategy implements DeckInterpretationStrategy {
         ? 'Todas as cartas surgiram na posição normal, indicando fluxo direto e energia disponível para ação consciente.'
         : reversedCount === drawnCards.length
           ? 'A presença integral de cartas invertidas pede introspecção, revisão interna e ajustes cuidadosos antes de avançar.'
-          : `Há ${reversedCount} carta(s) invertida(s), sinalizando pontos de atenção interna que equilibram o movimento externo.`;
+          : `Há ${reversedCount} carta(s) invertida(s), sinalizando pontos de atenção interna que contrastam e equilibram o movimento externo.`;
 
     const arcSentence =
       drawnCards.length > 1
         ? `A narrativa abre com ${firstCard.cardName}${firstCard.isReversed ? ' (Invertida)' : ''} em "${firstCard.positionLabel}" e converge para ${lastCard.cardName}${lastCard.isReversed ? ' (Invertida)' : ''} em "${lastCard.positionLabel}". `
         : `A leitura concentra-se em ${firstCard.cardName}${firstCard.isReversed ? ' (Invertida)' : ''}. `;
-
-    const comboNote =
-      combinations.length > 0
-        ? ` Combinações marcantes emergiram nesta mesa (${combinations.length}), reforçando a conexão entre as posições.`
-        : '';
 
     const personalPrefix = consultant?.name
       ? consultant.sign
@@ -172,10 +174,15 @@ export class TarotInterpretationStrategy implements DeckInterpretationStrategy {
         ? ` Há sintonia direta com o seu elemento natal (${consultant.element}).`
         : '';
 
+    const missingNote = dynamics.missingElementNote
+      ? ` ${dynamics.missingElementNote}`
+      : '';
+
     const synthesisText =
       `${personalPrefix}Leitura dedicada ao tema ${themeLabelMap[theme]}, marcada pela predominância do elemento ${dominantElement}.${elementAffinity} ` +
+      `${dynamics.arcanaBalanceSummary} ` +
       arcSentence +
-      `${reversedSummary}${comboNote} ` +
+      `${reversedSummary}${missingNote} ` +
       `Como síntese prática, ${lastCard.cardName} orienta: ${lastCard.renderedAdvice}`;
 
     return {
