@@ -4,6 +4,7 @@ import { MotionConfig } from 'framer-motion';
 import { AppShell } from '@/components/layout/AppShell';
 import { PwaProvider } from '@/components/pwa/PwaProvider';
 import { FeedbackProvider } from '@/components/ui/feedback-provider';
+import { ThemeProvider } from '@/components/ui/theme-provider';
 import './globals.css';
 
 const cinzel = Cinzel({
@@ -57,11 +58,13 @@ export default function RootLayout({
     <html lang="pt-BR" className={`${cinzel.variable} ${inter.variable}`}>
       <body>
         <MotionConfig reducedMotion="user">
-          <FeedbackProvider>
-            <PwaProvider>
-              <AppShell>{children}</AppShell>
-            </PwaProvider>
-          </FeedbackProvider>
+          <ThemeProvider>
+            <FeedbackProvider>
+              <PwaProvider>
+                <AppShell>{children}</AppShell>
+              </PwaProvider>
+            </FeedbackProvider>
+          </ThemeProvider>
         </MotionConfig>
       </body>
     </html>

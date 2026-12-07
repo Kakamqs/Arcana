@@ -27,6 +27,7 @@ import {
 import { BirthDateInput } from '@/components/ui/birth-date-input';
 import { useFeedback } from '@/components/ui/feedback-provider';
 import { Input } from '@/components/ui/input';
+import { useAppTheme } from '@/components/ui/theme-provider';
 import { useHydrated } from '@/lib/hooks';
 import {
   formatIsoDateBr,
@@ -54,6 +55,7 @@ import type { Reading, UserProfile } from '@/types/domain';
 export default function HomePage() {
   const hydrated = useHydrated();
   const { notify } = useFeedback();
+  const { theme, setTheme } = useAppTheme();
   const [profile, setProfile] = useState<UserProfile>({
     name: '',
     birthDate: '',
@@ -128,6 +130,7 @@ export default function HomePage() {
       ...profile,
       name: nameDraft.trim(),
       birthDate: birthDateDraft,
+      themePreference: theme,
     });
     setProfile(saved);
     writeFlag(STORAGE_KEYS.WELCOME_DISMISSED, true);
@@ -195,7 +198,12 @@ export default function HomePage() {
               <BirthDateInput
                 id="welcome-birthdate"
                 value={birthDateDraft}
-                onChange={setBirthDateDraft}
+                onChange={(val) => {
+                  setBirthDateDraft(val);
+                  if (isSpecialWitchDate(val)) {
+                    setTheme('rose');
+                  }
+                }}
               />
             </div>
             {isSpecialWitchDate(birthDateDraft) && <WitchDedicationBanner compact />}

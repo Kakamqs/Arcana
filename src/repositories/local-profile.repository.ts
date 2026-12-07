@@ -23,6 +23,7 @@ export const DEFAULT_PROFILE: UserProfile = {
   birthDate: '',
   allowReversedDefault: true,
   defaultDeckSlug: 'tarot-classico',
+  themePreference: 'default',
 };
 
 export class LocalProfileRepository implements ProfileRepository, BackupRepository {

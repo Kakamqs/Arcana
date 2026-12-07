@@ -124,3 +124,83 @@
   max-width: 65ch;
   line-height: 1.65;
 }
+
+/* Rosa de Paixão Theme (unlocked via 12/08/2007 or Perfil) */
+html[data-theme="rose"] {
+  --bg-base: #0e090d;
+  --bg-surface: #181018;
+  --bg-elevated: #241624;
+  --border-subtle: #3b2135;
+  --border-accent: #db2777;
+  --accent-primary: #ec4899;
+  --accent-soft: #f472b6;
+  --accent-glow: #f9a8d4;
+}
+
+html[data-theme="rose"] .arcana-constellation-bg {
+  background-color: #0e090d;
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(236, 72, 153, 0.13) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(244, 114, 182, 0.09) 0%, transparent 45%),
+    radial-gradient(1px 1px at 14% 22%, rgba(249, 168, 212, 0.4) 100%, transparent),
+    radial-gradient(1px 1px at 78% 18%, rgba(249, 168, 212, 0.3) 100%, transparent),
+    radial-gradient(1px 1px at 42% 64%, rgba(244, 114, 182, 0.3) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 88% 52%, rgba(249, 168, 212, 0.35) 100%, transparent),
+    radial-gradient(1px 1px at 26% 84%, rgba(244, 114, 182, 0.25) 100%, transparent);
+}
+
+html[data-theme="rose"] .bg-\[\#090B10\],
+html[data-theme="rose"] .bg-\[\#090B10\]\/95,
+html[data-theme="rose"] .bg-\[\#090B10\]\/90 {
+  background-color: #0e090d;
+}
+
+html[data-theme="rose"] .bg-\[\#111520\],
+html[data-theme="rose"] .bg-\[\#111520\]\/95,
+html[data-theme="rose"] .bg-\[\#111520\]\/70 {
+  background-color: #181018;
+}
+
+html[data-theme="rose"] .bg-\[\#181E2E\],
+html[data-theme="rose"] .hover\:bg-\[\#181E2E\]:hover {
+  background-color: #241624;
+}
+
+html[data-theme="rose"] .border-\[\#1E293B\],
+html[data-theme="rose"] .border-\[\#1E293B\]\/80 {
+  border-color: #3b2135;
+}
+
+html[data-theme="rose"] .bg-\[\#3B82F6\],
+html[data-theme="rose"] .hover\:bg-\[\#2563EB\]:hover {
+  background-color: #ec4899;
+}
+
+html[data-theme="rose"] .bg-\[\#3B82F6\]\/20,
+html[data-theme="rose"] .bg-\[\#3B82F6\]\/25,
+html[data-theme="rose"] .bg-\[\#3B82F6\]\/15 {
+  background-color: rgba(236, 72, 153, 0.22);
+}
+
+html[data-theme="rose"] .border-\[\#3B82F6\],
+html[data-theme="rose"] .border-\[\#3B82F6\]\/60,
+html[data-theme="rose"] .border-\[\#2563EB\]\/40,
+html[data-theme="rose"] .border-\[\#2563EB\]\/45,
+html[data-theme="rose"] .border-\[\#2563EB\]\/35,
+html[data-theme="rose"] .border-\[\#2563EB\]\/50,
+html[data-theme="rose"] .border-\[\#60A5FA\] {
+  border-color: rgba(236, 72, 153, 0.55);
+}
+
+html[data-theme="rose"] .text-\[\#60A5FA\] {
+  color: #f472b6;
+}
+
+html[data-theme="rose"] .text-\[\#93C5FD\] {
+  color: #f9a8d4;
+}
+
+html[data-theme="rose"] .ring-\[\#3B82F6\] {
+  --tw-ring-color: #ec4899;
+}
+

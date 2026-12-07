@@ -63,6 +63,7 @@ export const UserProfileSchema = z.object({
   birthDate: z.string().max(10).optional().default(''),
   allowReversedDefault: z.boolean(),
   defaultDeckSlug: z.string().min(1),
+  themePreference: z.enum(['default', 'rose']).optional().default('default'),
 });
 
 export const FavoritesDataSchema = z.object({

@@ -112,11 +112,14 @@ export interface Reading {
   createdAt: string;
 }
 
+export type AppTheme = 'default' | 'rose';
+
 export interface UserProfile {
   name: string;
   birthDate?: string; // 'YYYY-MM-DD' or ''
   allowReversedDefault: boolean;
   defaultDeckSlug: string;
+  themePreference?: AppTheme;
 }
 
 export interface FavoritesData {

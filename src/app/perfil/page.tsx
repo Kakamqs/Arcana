@@ -28,6 +28,7 @@ import { BirthDateInput } from '@/components/ui/birth-date-input';
 import { useFeedback } from '@/components/ui/feedback-provider';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
+import { useAppTheme } from '@/components/ui/theme-provider';
 import { useHydrated } from '@/lib/hooks';
 import {
   getPersonalArcanaNumber,
@@ -41,7 +42,8 @@ import type { UserProfile } from '@/types/domain';
 export default function PerfilPage() {
   const hydrated = useHydrated();
   const { isInstalled, canPromptInstall, promptInstall, openGuide } = usePwa();
-  const { notify } = useFeedback();
+  const { notify, tap } = useFeedback();
+  const { theme, setTheme } = useAppTheme();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [profile, setProfile] = useState<UserProfile>(DEFAULT_PROFILE);
@@ -63,6 +65,7 @@ export default function PerfilPage() {
     const saved = profileRepository.saveProfile({
       ...profile,
       name: profile.name.trim(),
+      themePreference: theme,
     });
     setProfile(saved);
     setProfileSaved(true);
@@ -177,7 +180,12 @@ export default function PerfilPage() {
               <BirthDateInput
                 id="profile-birthdate"
                 value={profile.birthDate ?? ''}
-                onChange={(val) => setProfile({ ...profile, birthDate: val })}
+                onChange={(val) => {
+                  setProfile({ ...profile, birthDate: val });
+                  if (isSpecialWitchDate(val)) {
+                    setTheme('rose');
+                  }
+                }}
               />
               {(() => {
                 const zodiac = getZodiacInfo(profile.birthDate);
@@ -192,6 +200,46 @@ export default function PerfilPage() {
                 );
               })()}
             </div>
+
+            {(isSpecialWitchDate(profile.birthDate) || theme === 'rose') && (
+              <div className="space-y-2 rounded-xl border border-[#EC4899]/40 bg-[#090B10] p-3.5">
+                <span className="block text-sm font-medium text-[#F1F5F9]">
+                  Aparência do App
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      tap();
+                      setTheme('rose');
+                    }}
+                    aria-pressed={theme === 'rose'}
+                    className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition-all duration-100 active:scale-95 cursor-pointer ${
+                      theme === 'rose'
+                        ? 'border-[#EC4899] bg-[#EC4899]/25 text-[#F1F5F9]'
+                        : 'border-[#1E293B] bg-[#111520] text-[#94A3B8] hover:text-[#F1F5F9]'
+                    }`}
+                  >
+                    Rosa de Paixão ♥
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      tap();
+                      setTheme('default');
+                    }}
+                    aria-pressed={theme === 'default'}
+                    className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition-all duration-100 active:scale-95 cursor-pointer ${
+                      theme === 'default'
+                        ? 'border-[#3B82F6] bg-[#3B82F6]/25 text-[#F1F5F9]'
+                        : 'border-[#1E293B] bg-[#111520] text-[#94A3B8] hover:text-[#F1F5F9]'
+                    }`}
+                  >
+                    Tema Normal (Azul)
+                  </button>
+                </div>
+              </div>
+            )}
 
             <div className="flex items-center justify-between gap-4 rounded-xl border border-[#1E293B] bg-[#090B10] p-3.5">
               <div>
