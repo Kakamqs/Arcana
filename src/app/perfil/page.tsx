@@ -62,10 +62,15 @@ export default function PerfilPage() {
 
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
+    const allowedRose = isSpecialWitchDate(profile.birthDate);
+    const effectiveTheme = allowedRose ? theme : 'default';
+    if (!allowedRose && theme !== 'default') {
+      setTheme('default');
+    }
     const saved = profileRepository.saveProfile({
       ...profile,
       name: profile.name.trim(),
-      themePreference: theme,
+      themePreference: effectiveTheme,
     });
     setProfile(saved);
     setProfileSaved(true);
@@ -184,6 +189,8 @@ export default function PerfilPage() {
                   setProfile({ ...profile, birthDate: val });
                   if (isSpecialWitchDate(val)) {
                     setTheme('rose');
+                  } else if (theme === 'rose') {
+                    setTheme('default');
                   }
                 }}
               />
@@ -201,7 +208,7 @@ export default function PerfilPage() {
               })()}
             </div>
 
-            {(isSpecialWitchDate(profile.birthDate) || theme === 'rose') && (
+            {isSpecialWitchDate(profile.birthDate) && (
               <div className="space-y-2 rounded-xl border border-[#EC4899]/40 bg-[#090B10] p-3.5">
                 <span className="block text-sm font-medium text-[#F1F5F9]">
                   Aparência do App

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { isSpecialWitchDate } from '@/lib/personalization';
 import { profileRepository } from '@/repositories/container';
 import type { AppTheme } from '@/types/domain';
 
@@ -31,7 +32,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<AppTheme>('default');
 
   useEffect(() => {
-    const saved = profileRepository.getProfile().themePreference ?? 'default';
+    const profile = profileRepository.getProfile();
+    const allowed = isSpecialWitchDate(profile.birthDate);
+    const saved: AppTheme = allowed ? (profile.themePreference ?? 'default') : 'default';
     setThemeState(saved);
     applyThemeToDocument(saved);
   }, []);

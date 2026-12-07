@@ -126,11 +126,16 @@ export default function HomePage() {
 
   const handleSaveWelcomeName = (e: React.FormEvent) => {
     e.preventDefault();
+    const allowedRose = isSpecialWitchDate(birthDateDraft);
+    const effectiveTheme = allowedRose ? theme : 'default';
+    if (!allowedRose && theme !== 'default') {
+      setTheme('default');
+    }
     const saved = profileRepository.saveProfile({
       ...profile,
       name: nameDraft.trim(),
       birthDate: birthDateDraft,
-      themePreference: theme,
+      themePreference: effectiveTheme,
     });
     setProfile(saved);
     writeFlag(STORAGE_KEYS.WELCOME_DISMISSED, true);
@@ -202,6 +207,8 @@ export default function HomePage() {
                   setBirthDateDraft(val);
                   if (isSpecialWitchDate(val)) {
                     setTheme('rose');
+                  } else if (theme === 'rose') {
+                    setTheme('default');
                   }
                 }}
               />
